@@ -1,0 +1,394 @@
+/* ==========================================================================
+   style.css
+
+   Design direction: an engraved astronomical plate. Cold paper, blue-black
+   ink, one ultramarine accent for structure and one mustard for anomalies
+   (retrogrades). No glowing purple space, because the argument this site
+   makes is that astrology is arithmetic before it is atmosphere.
+
+   Everything below is derived from the tokens in :root. Change those seven
+   values and the whole page rethemes.
+   ========================================================================== */
+
+:root {
+  --paper:        #d7dad3;   /* cold pale sage, not cream */
+  --paper-raised: #e4e6e0;
+  --ink:          #131e28;   /* blue-black, never pure black */
+  --ink-soft:     #55636b;
+  --rule:         #a9b0a9;   /* hairlines */
+  --ultramarine:  #1b3a93;   /* structure: cusps, active aspects */
+  --mustard:      #a07400;   /* anomaly: retrograde motion */
+
+  --display: "Bodoni Moda", Georgia, serif;
+  --body:    "IBM Plex Sans", system-ui, sans-serif;
+  --mono:    "IBM Plex Mono", ui-monospace, monospace;
+
+  --gap: clamp(1rem, 2.5vw, 2rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: var(--gap);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.5;
+  /* A faint plate texture: two hairline grids, barely visible. */
+  background-image:
+    linear-gradient(var(--rule) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px;
+  background-blend-mode: multiply;
+}
+
+/* --------------------------------------------------------------------------
+   Masthead
+   -------------------------------------------------------------------------- */
+
+.masthead {
+  max-width: 1400px;
+  margin: 0 auto clamp(1.5rem, 4vw, 3rem);
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--ink);
+}
+
+.eyebrow {
+  margin: 0 0 0.5rem;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.masthead h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(2.75rem, 9vw, 6.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+}
+
+.standfirst {
+  max-width: 46ch;
+  margin: 0.75rem 0 0;
+  color: var(--ink-soft);
+}
+
+/* --------------------------------------------------------------------------
+   Layout — form and data flank the plate on wide screens
+   -------------------------------------------------------------------------- */
+
+.layout {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: 1fr;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+@media (min-width: 900px) {
+  .layout { grid-template-columns: 20rem 1fr; }
+  .panel--plate { grid-column: 2; grid-row: 1 / span 2; }
+  .panel--data  { grid-column: 1; }
+}
+
+@media (min-width: 1280px) {
+  .layout { grid-template-columns: 20rem minmax(0, 1fr) 24rem; }
+  .panel--plate { grid-column: 2; grid-row: 1; }
+  .panel--data  { grid-column: 3; grid-row: 1; }
+}
+
+.panel {
+  background: var(--paper-raised);
+  border: 1px solid var(--ink);
+  padding: 1.25rem;
+}
+
+.panel-title {
+  margin: 0 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.sub-title {
+  margin: 1.75rem 0 0.5rem;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.sub-title:first-of-type { margin-top: 1rem; }
+
+/* --------------------------------------------------------------------------
+   Form
+   -------------------------------------------------------------------------- */
+
+.field { margin-bottom: 0.9rem; }
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.hint { text-transform: none; letter-spacing: 0; opacity: 0.7; }
+
+input[type="date"],
+input[type="time"],
+input[type="text"],
+input[type="number"],
+select {
+  width: 100%;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.85rem;
+}
+
+input:focus-visible,
+select:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--ultramarine);
+  outline-offset: 1px;
+}
+
+.note {
+  margin: 0.35rem 0 0;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.9rem 0 1.25rem;
+  font-family: var(--body);
+  font-size: 0.85rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+}
+
+.checkbox input { width: auto; accent-color: var(--ultramarine); }
+
+.button {
+  width: 100%;
+  padding: 0.7rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.button:hover { background: var(--ultramarine); border-color: var(--ultramarine); }
+.button[disabled] { opacity: 0.5; cursor: wait; }
+
+.status {
+  margin: 0.75rem 0 0;
+  min-height: 1.2em;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+}
+
+.status[data-state="error"] { color: #8a2018; }
+
+/* --------------------------------------------------------------------------
+   The plate
+   -------------------------------------------------------------------------- */
+
+.plate-frame {
+  padding: 0.5rem;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+#wheel { display: block; width: 100%; height: auto; }
+
+/* Stroke and fill are set here rather than in JS, so the drawing stays
+   themeable from CSS. */
+.ring          { fill: none; stroke: var(--ink); stroke-width: 1; }
+.ring--faint   { stroke: var(--rule); }
+.tick          { stroke: var(--rule); stroke-width: 0.75; }
+.tick--decade  { stroke: var(--ink); stroke-width: 1; }
+.sign-divider  { stroke: var(--ink); stroke-width: 1; }
+.house-cusp    { stroke: var(--ultramarine); stroke-width: 0.75; stroke-dasharray: 3 3; }
+.angle-line    { stroke: var(--ultramarine); stroke-width: 1.75; }
+
+.sign-glyph    { fill: var(--ink); font-family: var(--body); font-size: 26px; text-anchor: middle; }
+.house-number  { fill: var(--ink-soft); font-family: var(--mono); font-size: 12px; text-anchor: middle; }
+.angle-label   { fill: var(--ultramarine); font-family: var(--mono); font-size: 12px; font-weight: 500; }
+
+.aspect-line {
+  stroke: var(--ink-soft);
+  stroke-width: 0.6;
+  opacity: 0.28;
+  transition: opacity 0.15s ease, stroke 0.15s ease, stroke-width 0.15s ease;
+}
+.aspect-line--minor { stroke-dasharray: 2 3; }
+
+/* When a planet is hovered we dim everything and light only its lines. */
+#wheel.is-focused .aspect-line { opacity: 0.06; }
+#wheel.is-focused .aspect-line.is-lit {
+  opacity: 1;
+  stroke: var(--ultramarine);
+  stroke-width: 1.5;
+}
+
+.planet { cursor: pointer; }
+.planet-glyph {
+  font-family: var(--body);
+  font-size: 22px;
+  text-anchor: middle;
+  fill: var(--ink);
+}
+.planet-degree {
+  font-family: var(--mono);
+  font-size: 9px;
+  text-anchor: middle;
+  fill: var(--ink-soft);
+}
+.planet--retrograde .planet-glyph,
+.planet--retrograde .planet-degree { fill: var(--mustard); }
+
+#wheel.is-focused .planet { opacity: 0.3; }
+#wheel.is-focused .planet.is-active { opacity: 1; }
+
+.planet-marker { stroke: var(--ink); stroke-width: 0.75; }
+
+.readout {
+  margin: 0.75rem 0 0;
+  min-height: 2.6em;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  /* the readout is built with newlines in JS, so preserve them */
+  white-space: pre-line;
+}
+
+/* --------------------------------------------------------------------------
+   Data tables
+   -------------------------------------------------------------------------- */
+
+.computation {
+  padding: 0.6rem 0.7rem;
+  border-left: 2px solid var(--ultramarine);
+  background: var(--paper);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  white-space: pre-line;
+}
+
+.table-scroll { overflow-x: auto; }
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+}
+
+.data-table th {
+  padding: 0.35rem 0.4rem;
+  border-bottom: 1px solid var(--ink);
+  font-weight: 500;
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.data-table td {
+  padding: 0.35rem 0.4rem;
+  border-bottom: 1px solid var(--rule);
+  white-space: nowrap;
+}
+
+.data-table tbody tr:hover { background: var(--paper); }
+
+.retrograde { color: var(--mustard); }
+.dignity    { color: var(--ultramarine); }
+.dim        { color: var(--ink-soft); }
+
+/* A bar drawn with a gradient stop — no extra element needed. */
+.strength-bar {
+  display: inline-block;
+  width: 46px;
+  height: 6px;
+  border: 1px solid var(--rule);
+  background: linear-gradient(to right,
+    var(--ultramarine) var(--fill, 0%),
+    transparent var(--fill, 0%));
+  vertical-align: middle;
+}
+
+.balance { display: grid; gap: 0.6rem; }
+
+.balance-row {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr 1.5rem;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+}
+
+.balance-track { height: 8px; border: 1px solid var(--rule); }
+.balance-fill  { height: 100%; background: var(--ink); }
+
+/* --------------------------------------------------------------------------
+   Colophon
+   -------------------------------------------------------------------------- */
+
+.colophon {
+  max-width: 1400px;
+  margin: var(--gap) auto 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--ink);
+  font-size: 0.72rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.colophon p { max-width: 70ch; margin: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

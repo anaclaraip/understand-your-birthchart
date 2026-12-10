@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ephemera — natal charts that show their working</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="masthead">
+  <p class="eyebrow">Swiss Ephemeris · geocentric · tropical zodiac</p>
+  <h1>Ephemera</h1>
+  <p class="standfirst">
+    Every figure below is calculated, not looked up. Hover any planet on the
+    plate to see what it touches and by how much.
+  </p>
+</header>
+
+<main class="layout">
+
+  <!-- ------------------------------------------------------------------ -->
+  <!-- Input                                                              -->
+  <!-- ------------------------------------------------------------------ -->
+  <section class="panel panel--form" aria-labelledby="form-heading">
+    <h2 id="form-heading" class="panel-title">Birth data</h2>
+
+    <div class="field">
+      <label for="preset">Place preset</label>
+      <select id="preset">
+        <option value="">Choose a city, or enter coordinates below</option>
+      </select>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="date">Date</label>
+        <input type="date" id="date" value="1995-06-15">
+      </div>
+      <div class="field">
+        <label for="time">Time <span class="hint">local</span></label>
+        <input type="time" id="time" value="14:30">
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="timezone">Time zone</label>
+      <input type="text" id="timezone" value="Europe/Berlin" spellcheck="false">
+      <p class="note">IANA name, e.g. Europe/Lisbon. Daylight saving is handled for you.</p>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="latitude">Latitude</label>
+        <input type="number" id="latitude" value="49.1427" step="0.0001">
+      </div>
+      <div class="field">
+        <label for="longitude">Longitude</label>
+        <input type="number" id="longitude" value="9.2109" step="0.0001">
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="house-system">House system</label>
+      <select id="house-system"></select>
+      <p class="note">Placidus is the modern default. Whole Sign is the older one.
+        They can disagree by a whole house.</p>
+    </div>
+
+    <label class="checkbox">
+      <input type="checkbox" id="minor-aspects" checked>
+      <span>Include minor aspects</span>
+    </label>
+
+    <button id="calculate" class="button">Calculate chart</button>
+
+    <p id="status" class="status" role="status"></p>
+  </section>
+
+  <!-- ------------------------------------------------------------------ -->
+  <!-- The wheel                                                          -->
+  <!-- ------------------------------------------------------------------ -->
+  <section class="panel panel--plate" aria-labelledby="plate-heading">
+    <h2 id="plate-heading" class="panel-title">The plate</h2>
+    <div class="plate-frame">
+      <svg id="wheel" viewBox="0 0 800 800" role="img"
+           aria-label="Natal chart wheel"></svg>
+    </div>
+    <p id="readout" class="readout">Hover a planet to trace its aspects.</p>
+  </section>
+
+  <!-- ------------------------------------------------------------------ -->
+  <!-- Data                                                               -->
+  <!-- ------------------------------------------------------------------ -->
+  <section class="panel panel--data" aria-labelledby="data-heading">
+    <h2 id="data-heading" class="panel-title">The working</h2>
+
+    <div id="computation" class="computation"></div>
+
+    <h3 class="sub-title">Positions</h3>
+    <div class="table-scroll">
+      <table id="bodies-table" class="data-table">
+        <thead>
+          <tr>
+            <th>Body</th><th>Position</th><th>Ho.</th><th>Motion</th><th>Dignity</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <h3 class="sub-title">Angles &amp; house cusps</h3>
+    <div class="table-scroll">
+      <table id="houses-table" class="data-table">
+        <thead><tr><th>Cusp</th><th>Position</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <h3 class="sub-title">Aspects <span class="hint" id="aspect-count"></span></h3>
+    <div class="table-scroll">
+      <table id="aspects-table" class="data-table">
+        <thead>
+          <tr><th>Pair</th><th>Aspect</th><th>Orb</th><th>Phase</th><th>Strength</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <h3 class="sub-title">Balance</h3>
+    <div id="balance" class="balance"></div>
+  </section>
+
+</main>
+
+<footer class="colophon">
+  <p>Positions computed with the Swiss Ephemeris in Moshier mode. Tropical zodiac,
+     geocentric, true lunar node. Orbs are stated on every aspect so you can
+     disagree with them.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
