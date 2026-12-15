@@ -1,84 +1,111 @@
-# Ephemera
+# Natal: an explorable birth chart
 
-A natal chart calculator that shows its working. Positions, houses and aspects
-are computed from the Swiss Ephemeris, and every number — including the orb on
-every aspect — is printed rather than hidden behind an interpretation.
+Enter a birth date, time and place. The app calculates where the Sun, Moon and
+planets really were at that moment, draws the chart as an interactive sky, and
+explains every part of it in plain language. Each explanation follows the same
+steps: what the planet means, its sign, its house, what the three mean together,
+and everyday examples.
 
-## Run it
+Positions are real astronomy (Swiss Ephemeris). Meanings are astrological
+tradition, presented as a framework for self-reflection, not as science or
+prediction.
 
-```bash
-cd astro-depth
-python3 -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-python app.py
+## Run it (Windows)
+
+**Double-click `start.bat`.** The first time, it sets everything up (a minute
+or two). Then it starts the app and opens http://127.0.0.1:5000 in your browser.
+Keep its window open while you use the site; close it to stop.
+
+Opening `static/index.html` directly does **not** work: the page needs the app
+behind it for city search and calculations, and it will tell you so.
+
+By hand, the same thing is:
+
+```powershell
+cd understand-your-birthchart
+python -m venv .venv                                   # first time only
+.venv\Scripts\python -m pip install -r requirements.txt # first time only
+.venv\Scripts\python tools\build_places_db.py          # first time only: the city atlas
+.venv\Scripts\python app.py
 ```
 
-Then open http://127.0.0.1:5000
+## The city atlas
 
-To test the maths without a browser at all:
+Like Astro-Seek, the app keeps its own database of places, `data/places.sqlite`:
+every place in the world with 500 or more inhabitants (about 240,000), with
+coordinates, region and country, from [GeoNames](https://www.geonames.org)
+(CC BY 4.0). It's searchable by any Latin-script name, so Lisboa, München,
+Sao Paulo and Nueva York all work, and it needs no internet connection.
+Rebuild it with `tools/build_places_db.py` to pick up GeoNames updates.
 
-```bash
-python chart.py
+The time zone is then found from the coordinates (`timezonefinder`), and the
+offset in force on the birth date, including historical daylight saving, comes
+from the IANA time-zone database (`tzdata`).
+
+If a place isn't in the atlas (a hamlet under 500 people), the app asks the free
+Open-Meteo and Photon geocoders online. Failing that, coordinates can be typed
+under **Advanced**.
+
+## Tests
+
+```powershell
+.venv\Scripts\python -m pip install -r requirements-dev.txt
+.venv\Scripts\python -m pytest              # everything
+.venv\Scripts\python -m pytest -m "not e2e and not live"   # fast, offline
 ```
 
-That prints a full sample chart as JSON. Useful when something looks wrong and
-you need to know whether the bug is in the calculation or in the drawing.
+| File | What it checks |
+|---|---|
+| `tests/test_chart.py` | Positions against published events (1999 eclipse, equinox and solstice moments, a Mercury retrograde, Pluto's Scorpio dates), the Ascendant against the textbook formula, historical daylight saving, impossible and repeated clock times, polar latitudes, unknown birth time |
+| `tests/test_interpretations.py` | Every point × sign × house reading fills completely; 60 random charts produce readings that match their own data |
+| `tests/test_atlas.py` | The local atlas: small towns, accents, other-language names, City, Country |
+| `tests/test_api_and_places.py` | Input validation, error messages, online place-search fallbacks (geocoders faked) |
+| `tests/test_live_geocoding.py` | Real cities against the real geocoders (`-m live`; skipped offline) |
+| `tests/test_e2e_browser.py` | A real browser (Edge/Chrome): the whole journey, every planet, aspect, sign and house clickable, wheel positions matching the data, phone/tablet/desktop layouts (`-m e2e`) |
 
 ## How the pieces fit
 
 ```
-browser  ──POST /api/chart──▶  app.py  ──▶  chart.py  ──▶  Swiss Ephemeris
-   ▲                                                              │
-   └──────────────────  JSON chart  ◀───────────────────────────  ┘
+browser ──▶ app.py ──┬─▶ places.py ──▶ data/places.sqlite    (city atlas; online fallback)
+                     │             └─▶ timezonefinder         (coordinates → time zone, offline)
+                     ├─▶ chart.py ────▶ Swiss Ephemeris        (all the maths)
+                     └─▶ interpretations/ ─▶ content/*.json    (all the words)
 ```
 
-| File               | Language | Responsibility                                      |
-|--------------------|----------|-----------------------------------------------------|
-| `chart.py`         | Python   | All astronomy and astrology. Knows nothing about HTTP. |
-| `app.py`           | Python   | Validates requests, returns JSON. Deliberately thin. |
-| `static/index.html`| HTML     | Structure only.                                      |
-| `static/style.css` | CSS      | All visual decisions, driven by tokens in `:root`.   |
-| `static/app.js`    | JS       | Fetches the JSON, fills the tables, draws the wheel. |
+| Part | Responsibility | Never does |
+|---|---|---|
+| `chart.py` | Positions, houses, aspects, time zones, DST edge cases | Words, web |
+| `places.py` | Place search with caching and a fallback provider; time zone from coordinates | Maths |
+| `interpretations/engine.py` | Builds readings by combining chart data with content | Calculates positions |
+| `interpretations/content/` | All explanatory text, as JSON | — |
+| `app.py` | Validation and JSON endpoints | Logic |
+| `static/js/*.js` | Form, wheel, panel, starfield, glossary tips | Astrology or interpretation text |
 
-The reason `chart.py` never imports Flask is that it makes the logic portable.
-You can call it from a script, a test, a different web framework, or a Java
-service, without changing it.
+### API
 
-## The five calculation steps
+- `GET /api/places?q=recife`: matching places with region, country, coordinates and IANA time zone. A 503 means the search is down, and the form switches to manual coordinates.
+- `GET /api/timezone?latitude=..&longitude=..&date=..&time=..`: the zone, the UTC offset in force that day, whether daylight saving applied, and whether the clock time was `ok`, `nonexistent` or `ambiguous`.
+- `POST /api/chart`: `{date, time, latitude, longitude}` plus optional `time_known`, `timezone`, `house_system`, `fold`, `place`. Returns the chart, its `readings` and the `glossary`.
 
-1. **Julian Day.** Birth date + time + zone → UTC → one continuous day count.
-   Time zones and daylight saving are handled by `zoneinfo`, not by hand.
-2. **Bodies.** Ask the ephemeris for each planet's zodiac longitude and daily
-   speed. Negative speed means retrograde.
-3. **Houses.** Depend on birth *place* and are very sensitive to birth *time* —
-   the frame rotates roughly 1° every four minutes.
-4. **Aspects.** Compare every pair of bodies, keep the angles that fall within
-   orb, and record how far off exact they are.
-5. **Balance.** Count element and modality distribution.
+### Adding or editing interpretations
 
-## Where the depth is
+All text lives in `interpretations/content/`:
 
-Most free sites give you a sun sign and a paragraph. This one gives you:
+- `points.json`: what each planet/point represents, its role in aspects, and the template that combines sign + house
+- `signs.json`, `houses.json`, `aspects.json`, `pairs.json`, `elements.json`, `glossary.json`
+- `placements_*.json`: a hand-written paragraph and an everyday example for each point in each sign
 
-- six house systems, switchable, because they genuinely disagree
-- the exact orb on every aspect, plus whether it is applying or separating
-- essential dignities, derived rather than hard-coded
-- the Julian Day and UTC moment, so the result is reproducible
-- an unaspected body is reported as such instead of silently omitted
+Write `[[term]]` to link a glossary entry. `pytest` fails if a template has a
+gap, a glossary term is missing, or a point/sign combination has no text.
 
-## Next things worth building
+## Accuracy notes
 
-- **Geocoding**: type a city, get coordinates and time zone automatically.
-- **Chart patterns**: t-squares, grand trines, stelliums — these are just
-  aspect combinations, so they are pure logic on data you already have.
-- **Transits**: run the same calculation for today, and aspect it against the
-  natal chart. Almost no new code, big feature.
-- **Save charts**: SQLite, then a real database.
-- **Tests**: `pytest` against a few published charts with known positions.
-
-## Accuracy note
-
-Moshier mode is accurate to about one arcsecond between 1800 and 2100. If you
-ever need dates outside that range, download the Swiss Ephemeris data files and
-switch `FLG_MOSEPH` to `FLG_SWIEPH` in `chart.py`.
+- Planets: Swiss Ephemeris Moshier mode, about 1 arcsecond 1800–2100. Dates outside 1800–2100 are refused.
+- Chiron: `ephe/seas_18.se1` (Swiss Ephemeris asteroid file, 1800–2399).
+- Time zones: IANA database via `tzdata`, including historical rule changes.
+- Placidus and Koch houses can't be drawn inside the polar circles. There the
+  chart falls back to Porphyry and says so.
+- Without a birth time, the chart uses noon, hides houses and angles, and marks
+  anything that changes across the day (often the Moon's sign) as uncertain.
+- The Swiss Ephemeris is dual-licensed (AGPL or commercial). Check its licence
+  before publishing this app.

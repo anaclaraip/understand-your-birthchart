@@ -1,0 +1,291 @@
+{
+  "sun": {
+    "name": "Sun",
+    "group": "The core",
+    "one_liner": "Your core identity: what makes you feel most like yourself.",
+    "represents": "The Sun is the centre of the solar system, and in a [[natal chart]] it stands for the centre of you: your sense of identity, your vitality, and the things that make you feel genuinely alive. It isn't your whole personality, and it isn't always the first thing people notice about you. Think of it as the engine underneath: what you're here to grow into, and what drains you when you're cut off from it.",
+    "role": "your core identity",
+    "combine": "You come most alive when you can express yourself {style}, and the part of life where you most need to shine is {area}.",
+    "house_line": "This is where you invest a lot of your energy and where you most want to be recognised as yourself.",
+    "question": "When it comes to {area_short}, when did you last feel completely like yourself? What were you doing?",
+    "keywords": [
+      "identity",
+      "vitality",
+      "purpose",
+      "self-expression"
+    ]
+  },
+  "moon": {
+    "name": "Moon",
+    "group": "The core",
+    "one_liner": "Your emotional needs: what makes you feel safe, soothed and at home.",
+    "represents": "The Moon moves fastest of anything in the sky, changing sign every two and a half days, and it stands for the part of you that changes most too: your moods, instincts and emotional needs. Where the [[Sun]] is who you are becoming, the Moon is what you need in order to feel okay. It describes how you comfort yourself, what you reach for when you're tired or upset, and the kind of care that actually lands for you.",
+    "role": "your emotional needs",
+    "combine": "You process feelings and look for comfort {style}, and your sense of emotional safety is closely tied to {area}.",
+    "house_line": "This is where you look for comfort and belonging, and where your moods are most visible.",
+    "question": "What happens to your mood when things around {area_short} feel unsettled? What brings you back?",
+    "keywords": [
+      "emotions",
+      "needs",
+      "instinct",
+      "comfort",
+      "memory"
+    ]
+  },
+  "mercury": {
+    "name": "Mercury",
+    "group": "Personal planets",
+    "one_liner": "Your mind: how you think, learn, speak and make sense of things.",
+    "represents": "Mercury was the messenger of the gods, and in astrology it is your inner messenger: the way you take in information, connect ideas, put thoughts into words and talk to people. It describes your thinking style rather than how intelligent you are. Two equally sharp people can have completely different Mercuries, one thinking out loud, the other needing silence before saying anything.",
+    "role": "your way of thinking and talking",
+    "combine": "Your mind works {style}, and much of your thinking, talking and learning gravitates towards {area}.",
+    "house_line": "This is where your attention naturally goes, and the topics you find yourself thinking and talking about.",
+    "question": "What do you find yourself thinking or talking about when it comes to {area_short}, without anyone asking?",
+    "keywords": [
+      "thinking",
+      "communication",
+      "learning",
+      "curiosity"
+    ],
+    "retrograde": "Mercury was [[retrograde]] when you were born. Many astrologers read this as a mind that turns inward first: you may think in loops, revisit ideas, and say the clearest thing on the second try rather than the first."
+  },
+  "venus": {
+    "name": "Venus",
+    "group": "Personal planets",
+    "one_liner": "What you love and value: attraction, pleasure, beauty and connection.",
+    "represents": "Venus is the planet of attraction in every sense: who and what you're drawn to, what you find beautiful, how you show affection, and what you value enough to spend money and time on. It shows how you give and receive love, but also your taste, your relationship with pleasure, and how you smooth things over with people.",
+    "role": "your way of loving and valuing",
+    "combine": "You love, enjoy and value things {style}, and pleasure, beauty and connection come to you most readily through {area}.",
+    "house_line": "This is where you look for pleasure and harmony, and often where people find you most charming.",
+    "question": "What do you love most when it comes to {area_short}, and how do you show it?",
+    "keywords": [
+      "love",
+      "values",
+      "beauty",
+      "pleasure",
+      "attraction"
+    ],
+    "retrograde": "Venus was [[retrograde]] when you were born, which happens in only about seven percent of charts. It's often read as values that are worked out privately: you may take longer to know what you really want, and trust your own taste over the fashion of the moment."
+  },
+  "mars": {
+    "name": "Mars",
+    "group": "Personal planets",
+    "one_liner": "Your drive: how you go after what you want, and how you handle conflict.",
+    "represents": "Mars is the planet of drive, ambition, assertion and action. It describes how you pursue what you want, what makes you angry, how you compete, and where your physical energy goes. A well-used Mars is courage and initiative. A frustrated one comes out as irritation, impatience or picking fights you didn't need to have.",
+    "role": "your drive to act",
+    "combine": "You go after what you want {style}, and the arena where that drive shows most is {area}.",
+    "house_line": "This is where you push hardest, compete most, and most easily get frustrated.",
+    "question": "What makes you fight for something when it comes to {area_short}? And what makes you lose your temper there?",
+    "keywords": [
+      "drive",
+      "action",
+      "courage",
+      "anger",
+      "desire"
+    ],
+    "retrograde": "Mars was [[retrograde]] when you were born. This is often read as energy that builds up before it's released: you may plan or simmer quietly, then act decisively once you're sure."
+  },
+  "jupiter": {
+    "name": "Jupiter",
+    "group": "Social planets",
+    "one_liner": "Your growth: where you expand, find meaning and tend to get lucky.",
+    "represents": "Jupiter is the largest planet, and it's associated with expansion: growth, optimism, generosity, faith and the search for meaning. It shows where you tend to trust life, where opportunities seem to find you, and where you're inclined to want more. Its shadow is excess: overpromising, overindulging, or assuming things will work out without effort.",
+    "role": "your urge to grow and find meaning",
+    "combine": "You grow and find meaning {style}, and luck, generosity and opportunity tend to gather around {area}.",
+    "house_line": "This is where you tend to be generous and hopeful, and where you're most likely to overdo things.",
+    "question": "When it comes to {area_short}, where have things gone better than you expected? What did you do differently?",
+    "keywords": [
+      "growth",
+      "optimism",
+      "meaning",
+      "generosity",
+      "excess"
+    ],
+    "retrograde": "Jupiter was [[retrograde]] when you were born, as it is for about a third of people. Your sense of meaning may be built from the inside out, through personal conviction more than inherited belief."
+  },
+  "saturn": {
+    "name": "Saturn",
+    "group": "Social planets",
+    "one_liner": "Your structure: where life asks for patience, discipline and maturity.",
+    "represents": "Saturn is the furthest planet visible to the naked eye, and astrologers have long treated it as the boundary-keeper: time, rules, responsibility, limits and fear. Its placement often shows where you felt behind, judged or not good enough early on, and therefore where you end up working hardest. That's the twist with Saturn: the area it touches tends to become one of your greatest strengths, just slowly.",
+    "role": "your sense of limits and responsibility",
+    "combine": "You build discipline and face your fears {style}, and the place where life asks you to mature and earn your confidence is {area}.",
+    "house_line": "This is where you may feel tested or slow to start, and where you can eventually become an authority.",
+    "question": "What felt hard or heavy about {area_short} when you were younger? How do you handle it now?",
+    "keywords": [
+      "discipline",
+      "limits",
+      "time",
+      "responsibility",
+      "mastery"
+    ],
+    "retrograde": "Saturn was [[retrograde]] when you were born, as it is for about a third of people. Often this is read as standards that are internal rather than imposed: you may be your own strictest critic."
+  },
+  "uranus": {
+    "name": "Uranus",
+    "group": "Outer planets",
+    "one_liner": "Your rebellious streak: where you need freedom and do things differently.",
+    "represents": "Uranus was the first planet discovered with a telescope, in 1781, during an era of revolutions, and astrologers associate it with sudden change, independence, invention and breaking the rules. It spends about seven years in each sign, so its sign describes your whole [[generation]]. Its house is the personal part: where you need room to be different, and where life tends to surprise you.",
+    "role": "your need for freedom and change",
+    "combine": "Your urge to break free and do things differently expresses itself {style}, a trait you share with your generation, and it shows up personally in {area}, where you may need more freedom than most people.",
+    "house_line": "This is where you resist routines and expectations, and where sudden changes tend to happen.",
+    "question": "When it comes to {area_short}, where have you refused to do things the usual way?",
+    "keywords": [
+      "freedom",
+      "change",
+      "originality",
+      "disruption"
+    ],
+    "generational": true
+  },
+  "neptune": {
+    "name": "Neptune",
+    "group": "Outer planets",
+    "one_liner": "Your dreams: imagination, idealism, compassion and where things get blurry.",
+    "represents": "Neptune is named after the god of the sea, and it's associated with everything without clear edges: imagination, dreams, music, spirituality, compassion, and also confusion, escapism and illusion. It spends about fourteen years in each sign, so its sign describes the ideals of your [[generation]]. Its house shows where you personally long for something perfect, and where you need to keep one foot on the ground.",
+    "role": "your imagination and longing",
+    "combine": "Your longing for something beyond the ordinary takes shape {style}, a mood shared by your generation, and in your own life it seeps most into {area}, where ideals and illusions can blur.",
+    "house_line": "This is where you idealise, dream, and sometimes see what you want to see.",
+    "question": "What is the perfect version of {area_short} that you imagine? Is it helping you or holding you back?",
+    "keywords": [
+      "imagination",
+      "ideals",
+      "compassion",
+      "illusion"
+    ],
+    "generational": true
+  },
+  "pluto": {
+    "name": "Pluto",
+    "group": "Outer planets",
+    "one_liner": "Your depths: power, transformation and what you can't leave alone.",
+    "represents": "Pluto, named after the ruler of the underworld, is associated with what lies below the surface: power, control, obsession, crisis and transformation. It moves so slowly that it spends between twelve and thirty years in a sign, so its sign describes a whole [[generation]]. Its house is where you personally go deep, where things rarely stay casual, and where you may go through endings that make room for something new.",
+    "role": "your capacity for transformation",
+    "combine": "Your capacity for deep change works {style} at a generational level, and personally it concentrates in {area}, where life tends to bring intensity, endings and questions of power.",
+    "house_line": "This is where you go deep, hold on tight, and eventually transform.",
+    "question": "When it comes to {area_short}, what has had to end so that something better could begin?",
+    "keywords": [
+      "power",
+      "transformation",
+      "depth",
+      "control"
+    ],
+    "generational": true
+  },
+  "chiron": {
+    "name": "Chiron",
+    "group": "Points",
+    "one_liner": "Your tender spot: an old hurt that can become your wisdom.",
+    "represents": "Chiron is a small body orbiting between Saturn and Uranus, named after a centaur who was a great healer but could not heal his own wound. In astrology it marks a sensitive spot: an area where you may have felt hurt, inadequate or out of place, often from early on. It's not a life sentence. The same place is often where you become unusually understanding of others, because you know that pain from the inside.",
+    "role": "your old wound and its wisdom",
+    "combine": "The tender spot Chiron points to tends to be handled {style}, and it surfaces most in {area}, which is also where you can become unusually wise for other people.",
+    "house_line": "This is where you may feel a familiar ache, and where you can help others with the same struggle.",
+    "question": "What do people come to you for help with when it comes to {area_short}? Does it relate to something you struggled with yourself?",
+    "keywords": [
+      "wound",
+      "healing",
+      "sensitivity",
+      "mentoring"
+    ]
+  },
+  "north_node": {
+    "name": "North Node",
+    "group": "Points",
+    "one_liner": "Your growth direction: the unfamiliar path that helps you develop.",
+    "represents": "The lunar nodes aren't objects. They're the two points where the Moon's path crosses the Sun's path in the sky, which is also where eclipses happen. Astrologers read them as a pair: the [[South Node]] is your comfort zone, the North Node the direction that stretches you. Moving towards it rarely feels natural at first, but it's often where you find the most satisfaction over time.",
+    "role": "your direction of growth",
+    "combine": "Your growth edge asks you to learn to act {style}, and the life area that keeps calling you forward is {area}.",
+    "house_line": "This is the area of life where growth asks you to step outside your habits.",
+    "question": "What would one small, slightly uncomfortable step forward look like when it comes to {area_short}?",
+    "keywords": [
+      "growth",
+      "direction",
+      "development",
+      "purpose"
+    ]
+  },
+  "south_node": {
+    "name": "South Node",
+    "group": "Points",
+    "one_liner": "Your comfort zone: familiar talents and the habits you fall back on.",
+    "represents": "The South Node sits exactly opposite the [[North Node]]. Where the North Node is the unfamiliar direction of growth, the South Node is what already comes easily: skills and habits that feel automatic, sometimes described as inherited or as left over from the past. It's a real resource. The risk is staying there because it's comfortable, even when it no longer satisfies you.",
+    "role": "your comfort zone",
+    "combine": "Your comfort zone, the familiar pattern you fall back on, works {style}, and it's tied to {area}. It's a resource, not a trap, as long as it isn't the only place you live.",
+    "house_line": "This is where you feel competent without trying, and where you may retreat when growth feels too hard.",
+    "question": "What do you do on autopilot when it comes to {area_short}? Does it still serve you?",
+    "keywords": [
+      "habit",
+      "comfort zone",
+      "familiar talents",
+      "the past"
+    ]
+  },
+  "ascendant": {
+    "name": "Ascendant",
+    "group": "Angles",
+    "one_liner": "Your rising sign: how you meet the world and how others first see you.",
+    "represents": "The Ascendant, also called the rising sign, is the sign that was coming up over the eastern horizon at the exact moment and place you were born. It changes roughly every two hours, which is why it needs an accurate birth time. It describes your instinctive way of approaching new situations, your style, and the impression you make before people know you. Together with the [[Sun]] and [[Moon]] it forms your Big Three.",
+    "role": "your first impression and approach",
+    "combine": "You meet the world {style}. People's first impressions of you, and your instinctive way of starting anything new, carry that flavour.",
+    "house_line": "The Ascendant is the starting line of the 1st house, which is about your body, appearance and approach to life.",
+    "question": "How would a stranger describe you after five minutes? How close is that to how you see yourself?",
+    "keywords": [
+      "first impression",
+      "approach",
+      "style",
+      "body"
+    ],
+    "natural_house": 1
+  },
+  "descendant": {
+    "name": "Descendant",
+    "group": "Angles",
+    "one_liner": "Your partnership point: what you look for and meet in other people.",
+    "represents": "The Descendant is the point exactly opposite the [[Ascendant]]: the sign that was setting on the western horizon as you were born. Where the Ascendant is how you show up, the Descendant describes what you look for in partners and close collaborators, and often qualities you don't lead with yourself, so you find them in other people.",
+    "role": "what you seek in others",
+    "combine": "In close partnerships you're drawn to people who act {style}, which often balances out how you present yourself.",
+    "house_line": "The Descendant is the starting line of the 7th house, which is about partnerships and one-to-one relationships.",
+    "question": "What quality do your closest people have that you admire but don't lead with yourself?",
+    "keywords": [
+      "partnership",
+      "attraction",
+      "projection",
+      "balance"
+    ],
+    "natural_house": 7
+  },
+  "midheaven": {
+    "name": "Midheaven",
+    "group": "Angles",
+    "one_liner": "Your life direction: career, reputation and what you want to be known for.",
+    "represents": "The Midheaven (often written MC, from the Latin medium coeli, middle of the sky) is the highest point of the zodiac in the sky at your birth. It's the most public point in the chart and describes your career direction, your reputation, and the role you want to play in the wider world. It's less about your job title and more about the mark you want to leave.",
+    "role": "your public direction",
+    "combine": "You want your public life and direction to be lived {style}, and people may come to know you for exactly that.",
+    "house_line": "The Midheaven is the starting line of the 10th house, which is about career, reputation and public role.",
+    "question": "If people remembered you for one thing you did out in the world, what would you want it to be?",
+    "keywords": [
+      "career",
+      "reputation",
+      "vocation",
+      "public life"
+    ],
+    "natural_house": 10
+  },
+  "imum_coeli": {
+    "name": "Imum Coeli",
+    "group": "Angles",
+    "one_liner": "Your roots: home, family and what you need underneath it all.",
+    "represents": "The Imum Coeli (IC, Latin for bottom of the sky) is the point opposite the [[Midheaven]]: the part of the zodiac directly beneath your feet at birth. It's the most private point in the chart and describes your roots, your family background, your inner foundations, and what home needs to feel like for you.",
+    "role": "your roots and private foundations",
+    "combine": "Your private foundations, home and what you need underneath it all, feel most solid when life behind closed doors runs {style}.",
+    "house_line": "The IC is the starting line of the 4th house, which is about home, family and your private world.",
+    "question": "What does home need to feel like for you to really relax?",
+    "keywords": [
+      "roots",
+      "home",
+      "family",
+      "inner foundation"
+    ],
+    "natural_house": 4
+  }
+}

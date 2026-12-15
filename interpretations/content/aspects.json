@@ -1,0 +1,74 @@
+{
+  "Conjunction": {
+    "angle": 0, "nature": "blending",
+    "plain": "side by side, almost on top of each other",
+    "meaning": "A conjunction happens when two points sit together in the same part of the zodiac. Their energies fuse: they act as one, colouring each other so strongly that it can be hard to separate them. Conjunctions are among the most powerful features in a chart.",
+    "interaction": "{a} and {b} are fused. They tend to act together, so it's hard to switch one on without the other.",
+    "constructive": "Concentrated power: when {a} and {b} pull in the same direction, this becomes one of the most focused and recognisable traits in your chart.",
+    "challenges": "Because {a} and {b} are so entangled, it can be hard to tell them apart, or to step back from the combined theme when it's too much."
+  },
+  "Opposition": {
+    "angle": 180, "nature": "polarising",
+    "plain": "directly across the circle from each other",
+    "meaning": "An opposition happens when two points face each other from opposite sides of the zodiac. It's a seesaw: both energies want room, and you may swing between them, or notice one of them mainly through other people. The work of an opposition is balance and awareness.",
+    "interaction": "{a} and {b} face each other like two ends of a seesaw. You may swing between them, or meet one of them mostly through the people around you.",
+    "constructive": "Perspective: an opposition can give you the ability to hold two sides of yourself at once, and to understand people who are very different from you. When {a} and {b} are balanced, each keeps the other honest.",
+    "challenges": "The pull between {a} and {b} can feel like a tug-of-war, or show up as conflict with others who seem to play one side while you play the other."
+  },
+  "Trine": {
+    "angle": 120, "nature": "flowing",
+    "plain": "a third of the circle apart, usually in signs of the same element",
+    "meaning": "A trine happens when two points are a third of the circle apart, usually in signs of the same [[element]]. It's the easiest aspect: the two energies understand each other and cooperate without effort. Trines often point to natural talents.",
+    "interaction": "{a} and {b} cooperate easily and support each other, almost without you noticing.",
+    "constructive": "Natural ease: {a} and {b} help each other out, which often shows up as a talent or a part of life that simply works.",
+    "challenges": "Because it comes so easily, you might take this combination for granted and never fully develop it. Trines reward deliberate use."
+  },
+  "Square": {
+    "angle": 90, "nature": "frictional",
+    "plain": "a quarter of the circle apart, at right angles",
+    "meaning": "A square happens when two points are a quarter of the circle apart, at a right angle. The energies rub against each other and don't easily agree. That sounds bad, but squares are the main source of motivation in a chart: friction is what makes you move, build and grow.",
+    "interaction": "{a} and {b} rub against each other. They want different things, and the tension pushes you to act.",
+    "constructive": "Drive and grit: learning to make {a} and {b} work together often builds real strength. Many of people's biggest achievements come from their squares.",
+    "challenges": "The friction between {a} and {b} can feel like an inner conflict, frustration or a recurring problem until you find a way to use both."
+  },
+  "Sextile": {
+    "angle": 60, "nature": "supportive",
+    "plain": "a sixth of the circle apart, in compatible elements",
+    "meaning": "A sextile happens when two points are a sixth of the circle apart, in compatible elements. It's a friendly aspect that offers opportunities, but unlike the trine, you usually need to take a step to activate it.",
+    "interaction": "{a} and {b} get on well, and they offer each other opportunities when you take the first step.",
+    "constructive": "Opportunity: when you consciously bring {a} and {b} together, things tend to click and open doors.",
+    "challenges": "The potential is easy to miss: the sextile between {a} and {b} won't do much unless you act on it."
+  },
+  "Quincunx": {
+    "angle": 150, "nature": "adjusting",
+    "plain": "five-twelfths of the circle apart, in signs with nothing in common",
+    "meaning": "A quincunx (or inconjunct) links two signs that have nothing in common. The energies don't understand each other, so the work is constant adjustment, like two people speaking different languages.",
+    "interaction": "{a} and {b} speak different languages and need constant adjustment.",
+    "constructive": "Adaptability: you learn to make room for both {a} and {b}, which can make you unusually flexible.",
+    "challenges": "It can feel like a nagging itch: something about {a} and {b} never quite fits."
+  },
+  "Semisextile": {
+    "angle": 30, "nature": "subtle",
+    "plain": "one sign apart",
+    "meaning": "A semisextile links neighbouring signs. It's a subtle aspect of mild awkwardness and slow growth.",
+    "interaction": "{a} and {b} sit next to each other but see things differently.",
+    "constructive": "Small, steady growth as you learn how {a} and {b} complement each other.",
+    "challenges": "A mild awkwardness between {a} and {b} that's easy to overlook."
+  },
+  "Semisquare": {
+    "angle": 45, "nature": "irritating",
+    "plain": "an eighth of the circle apart",
+    "meaning": "A semisquare is half a square: a minor aspect of irritation and restlessness that pushes for small changes.",
+    "interaction": "{a} and {b} irritate each other in small ways.",
+    "constructive": "A low hum of motivation between {a} and {b}.",
+    "challenges": "Small, repeated frictions between {a} and {b}."
+  },
+  "Sesquiquadrate": {
+    "angle": 135, "nature": "irritating",
+    "plain": "three-eighths of the circle apart",
+    "meaning": "A sesquiquadrate is a square and a half: a minor aspect of agitation that tends to surface under pressure.",
+    "interaction": "{a} and {b} clash under pressure.",
+    "constructive": "Pressure between {a} and {b} that, once handled, builds resilience.",
+    "challenges": "Agitation between {a} and {b} when stress is high."
+  }
+}

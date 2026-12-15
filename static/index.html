@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Natal: your sky, the moment you arrived</title>
+<meta name="description" content="Enter your birth date, time and place to see the sky as it was when you were born, and learn what each part of your birth chart means.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body data-view="intro">
+
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<!-- ===================================================================== -->
+<!-- 1. Entry: birth data                                                   -->
+<!-- ===================================================================== -->
+<main id="intro" class="intro">
+  <header class="intro-head">
+    <p class="eyebrow">A birth chart you can explore</p>
+    <h1 class="display">The sky, the moment<br>you arrived</h1>
+    <p class="lede">Enter when and where you were born. We'll calculate where the Sun, Moon and
+      planets really were, and then show you, one piece at a time, what astrology says each part means.</p>
+  </header>
+
+  <!-- Shown only when the page was opened without the app server behind it. -->
+  <div id="server-warning" class="card server-warning" role="alert" hidden>
+    <strong>This page needs the app running behind it.</strong>
+    <p>It looks like the file was opened directly (or through another web server), so city search
+      and calculations can't work. To start it properly:</p>
+    <ol>
+      <li>Double-click <code>start.bat</code> in the <code>understand-your-birthchart</code> folder, or run
+        <code>.venv\Scripts\python app.py</code> there.</li>
+      <li>Open <a href="http://127.0.0.1:5000">http://127.0.0.1:5000</a>.</li>
+    </ol>
+  </div>
+
+  <form id="birth-form" class="card form" novalidate>
+    <div class="field-row">
+      <div class="field">
+        <label for="date">Date of birth</label>
+        <input type="date" id="date" name="date" required min="1800-01-01" max="2100-12-31">
+      </div>
+      <div class="field">
+        <label for="time">Time of birth <span class="hint">local clock time</span></label>
+        <input type="time" id="time" name="time" required>
+      </div>
+    </div>
+
+    <label class="toggle">
+      <input type="checkbox" id="time-unknown">
+      <span>I don't know my birth time</span>
+    </label>
+    <p id="time-unknown-note" class="note" hidden>
+      That's fine. You'll still see your planets in their signs. Without a time, the Ascendant
+      and the houses can't be calculated, and if the Moon changed sign that day we'll show both options.
+    </p>
+
+    <div class="field combobox" id="place-field">
+      <label for="place">Place of birth</label>
+      <input type="text" id="place" name="place" autocomplete="off" spellcheck="false"
+             placeholder="Start typing a city…"
+             role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="place-list">
+      <ul id="place-list" class="listbox" role="listbox" hidden></ul>
+      <p id="place-status" class="note" aria-live="polite"></p>
+    </div>
+
+    <div id="place-confirm" class="confirm" hidden aria-live="polite"></div>
+
+    <fieldset id="fold-choice" class="fold" hidden>
+      <legend>This clock time happened twice that night (the clocks went back). Which one?</legend>
+      <label><input type="radio" name="fold" value="0" checked> The first one, before the change</label>
+      <label><input type="radio" name="fold" value="1"> The second one, after the change</label>
+    </fieldset>
+
+    <details class="advanced" id="advanced">
+      <summary>Advanced: coordinates and house system</summary>
+      <div class="field-row">
+        <div class="field">
+          <label for="latitude">Latitude <span class="hint">north +, south −</span></label>
+          <input type="number" id="latitude" step="0.0001" min="-90" max="90" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="longitude">Longitude <span class="hint">east +, west −</span></label>
+          <input type="number" id="longitude" step="0.0001" min="-180" max="180" inputmode="decimal">
+        </div>
+      </div>
+      <p class="note">Typing coordinates replaces the place search. The time zone is still found for you.</p>
+      <div class="field">
+        <label for="house-system">House system</label>
+        <select id="house-system"></select>
+        <p class="note">Placidus is the modern default; Whole Sign is the oldest. They can place a planet in different houses.</p>
+      </div>
+    </details>
+
+    <p id="form-error" class="form-error" role="alert"></p>
+
+    <button type="submit" id="reveal" class="button button--primary">
+      <span>Reveal my sky</span>
+    </button>
+  </form>
+
+  <p class="framing">Astrology is a symbolic language for self-reflection. It is not a science and it
+    doesn't predict anything. The positions are real astronomy; the meanings are tradition.<br>
+    City data: <a href="https://www.geonames.org" style="color:inherit">GeoNames</a> (CC BY 4.0).</p>
+</main>
+
+<!-- ===================================================================== -->
+<!-- 2. The universe                                                        -->
+<!-- ===================================================================== -->
+<div id="universe" class="universe" hidden>
+  <header class="topbar">
+    <button type="button" class="link-button" id="new-chart">← New chart</button>
+    <p class="topbar-title" id="chart-title"></p>
+    <button type="button" class="link-button" id="open-numbers">The numbers</button>
+  </header>
+
+  <div id="notes" class="notes" role="status"></div>
+
+  <div class="stage-layout">
+    <section class="stage" aria-label="Your birth chart">
+      <div class="wheel-frame">
+        <svg id="wheel" viewBox="-40 -40 1080 1080" role="group" aria-label="Interactive birth chart wheel"></svg>
+        <div id="wheel-tip" class="wheel-tip" hidden></div>
+      </div>
+
+      <nav class="dock" aria-label="Points in your chart">
+        <p class="dock-label">Tap any planet or point</p>
+        <div id="dock" class="dock-items"></div>
+      </nav>
+    </section>
+
+    <aside id="panel" class="panel" aria-live="polite" tabindex="-1"></aside>
+  </div>
+</div>
+
+<!-- The raw working, for people who want to check the numbers. -->
+<dialog id="numbers" class="numbers">
+  <form method="dialog" class="numbers-head">
+    <h2>The numbers</h2>
+    <button class="link-button" aria-label="Close">Close ✕</button>
+  </form>
+  <div id="numbers-body"></div>
+</dialog>
+
+<div id="term-tip" class="term-tip" role="tooltip" hidden></div>
+
+<script type="module" src="js/main.js"></script>
+<script>
+  /* A plain (non-module) script, so it still runs when the page is opened as a
+     file and the modules above are blocked. If the app hasn't started within a
+     few seconds, or its API doesn't answer, say why instead of failing silently. */
+  (function () {
+    function warn() { document.getElementById("server-warning").hidden = false; }
+    if (location.protocol === "file:") { warn(); return; }
+    setTimeout(function () { if (!window.__natal) warn(); }, 4000);
+    fetch("/api/house-systems").then(function (r) { if (!r.ok) warn(); }).catch(warn);
+  })();
+</script>
+</body>
+</html>

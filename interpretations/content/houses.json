@@ -1,0 +1,134 @@
+{
+  "1": {
+    "name": "Self",
+    "area": "your body, your appearance and the way you launch into anything new",
+    "area_short": "the way you present yourself",
+    "description": "The 1st house begins at the [[Ascendant]]. It's about you as a person in the world: your body, your energy, your appearance, and your instinctive way of starting things. Planets here are very visible. People notice them in you quickly, often before they know you.",
+    "scenes": [
+      "walking into a room full of strangers",
+      "the first week of a new job",
+      "how you dress and carry yourself"
+    ]
+  },
+  "2": {
+    "name": "Resources",
+    "area": "money, possessions, your talents and your sense of self-worth",
+    "area_short": "money and your sense of worth",
+    "description": "The 2nd house is about what you have and what you value: money, belongings, skills you can rely on, and, underneath all of that, how much you think you're worth. Planets here shape how you earn, spend, save and judge your own value.",
+    "scenes": [
+      "deciding whether something is worth the price",
+      "asking for a raise",
+      "the things you'd never throw away"
+    ]
+  },
+  "3": {
+    "name": "Communication",
+    "area": "everyday conversations, siblings, neighbours, short trips and learning",
+    "area_short": "everyday communication and learning",
+    "description": "The 3rd house is about your immediate surroundings: the way you talk, write, text and learn day to day, your siblings and neighbours, your local area, and short journeys. It's where your mind meets the everyday world.",
+    "scenes": [
+      "a group chat",
+      "explaining something to a friend",
+      "your commute or your neighbourhood"
+    ]
+  },
+  "4": {
+    "name": "Home and roots",
+    "area": "home, family, roots and your private inner life",
+    "area_short": "home and family",
+    "description": "The 4th house begins at the [[Imum Coeli]], the lowest point of the chart. It's about home, family, ancestry and your private emotional foundations: where you come from and where you go to recharge. Planets here often shape your early life and what you need in order to feel settled.",
+    "scenes": [
+      "family gatherings",
+      "making a new place feel like home",
+      "the evenings nobody else sees"
+    ]
+  },
+  "5": {
+    "name": "Creativity and joy",
+    "area": "creativity, romance, play, children and whatever you do purely for joy",
+    "area_short": "creativity, romance and fun",
+    "description": "The 5th house is about pleasure and self-expression: creative projects, hobbies, dating and romance, fun, children, and taking risks just because something lights you up. It's the part of life that isn't about duty.",
+    "scenes": [
+      "a first date",
+      "a creative project you can't stop thinking about",
+      "a weekend with no plans"
+    ]
+  },
+  "6": {
+    "name": "Routines and health",
+    "area": "daily routines, work habits, health and being of service",
+    "area_short": "daily routines and health",
+    "description": "The 6th house is about ordinary days: your routines, your workload and work habits, your health and body maintenance, pets, and the ways you're useful to others. It's less glamorous than the 10th house's career, but it's where most of life actually happens.",
+    "scenes": [
+      "your morning routine",
+      "your to-do list",
+      "how you look after your body"
+    ]
+  },
+  "7": {
+    "name": "Partnerships",
+    "area": "close one-to-one relationships: partners, best friends, and open rivals",
+    "area_short": "close relationships",
+    "description": "The 7th house begins at the [[Descendant]], opposite the Ascendant. It's about other people as equals: committed partners, business partners, close one-to-one friendships, and also open rivals. Planets here describe what you look for in others, and what you learn about yourself through them.",
+    "scenes": [
+      "a long-term relationship",
+      "negotiating with a business partner",
+      "a rivalry that pushes you"
+    ]
+  },
+  "8": {
+    "name": "Intimacy and shared resources",
+    "area": "intimacy, trust, shared money, and the things you don't talk about at dinner",
+    "area_short": "intimacy and trust",
+    "description": "The 8th house is about what you share with others at a deep level: emotional and sexual intimacy, trust, joint finances, debts and inheritances, and also endings, loss and transformation. It's the house of what's hidden, and of the bonds that change you.",
+    "scenes": [
+      "opening up to someone fully",
+      "sharing money with a partner",
+      "getting through a loss"
+    ]
+  },
+  "9": {
+    "name": "Meaning and exploration",
+    "area": "beliefs, higher learning, long journeys and the search for meaning",
+    "area_short": "beliefs and exploration",
+    "description": "The 9th house is about widening your world: travel to faraway places, university and serious study, philosophy, religion and belief, publishing, and big questions about what life means. It's where you go looking for the bigger picture.",
+    "scenes": [
+      "a trip that changed how you see things",
+      "a book or course that shifted your beliefs",
+      "a late-night conversation about life"
+    ]
+  },
+  "10": {
+    "name": "Career and reputation",
+    "area": "career, reputation, public role and what you want to be known for",
+    "area_short": "career and reputation",
+    "description": "The 10th house begins at the [[Midheaven]], the highest point of the chart. It's about your public life: career, ambitions, achievements, reputation, and your relationship with authority. Planets here are on show to the world, and often describe your vocation.",
+    "scenes": [
+      "a job interview",
+      "being the person in charge",
+      "how you talk about your work"
+    ]
+  },
+  "11": {
+    "name": "Community and the future",
+    "area": "friendships, groups, communities and your hopes for the future",
+    "area_short": "friendships and hopes for the future",
+    "description": "The 11th house is about the people you choose and the future you hope for: friends, networks, teams, clubs, online communities, causes, and long-term dreams. It's where you belong to something bigger than one relationship.",
+    "scenes": [
+      "your friend group",
+      "a team or community you belong to",
+      "a cause you care about"
+    ]
+  },
+  "12": {
+    "name": "The inner world",
+    "area": "solitude, the unconscious, rest, endings and what happens behind the scenes",
+    "area_short": "solitude and your inner world",
+    "description": "The 12th house is the last house before the Ascendant, and it's about what's hidden: solitude, sleep and dreams, the unconscious, retreat, spirituality, and things that happen behind the scenes. Planets here can feel private or hard to express, but they're often a quiet source of strength.",
+    "scenes": [
+      "time alone to recharge",
+      "your dreams",
+      "work you do behind the scenes"
+    ]
+  }
+}

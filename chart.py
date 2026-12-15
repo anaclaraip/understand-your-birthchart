@@ -1,21 +1,37 @@
 """
 chart.py — the calculation core of the project.
 
-This file knows nothing about the web. It takes birth data in, and returns a
-plain Python dictionary out. That separation matters: you can test this file
-from the terminal, and later swap Flask for FastAPI (or call it from a Java
-service) without touching a single line here.
+This file knows nothing about the web, and nothing about interpretation. It
+takes birth data in and returns a plain Python dictionary out. That separation
+matters: you can test this file from the terminal, and every placement the site
+ever shows comes from here and nowhere else.
 
-The astronomy is done by the Swiss Ephemeris (`pyswisseph`), which is the same
-engine most serious astrology software uses. We use its built-in "Moshier"
-mode, which needs no downloaded data files and is accurate to roughly one
-arcsecond between 1800 and 2100 — far beyond what astrology needs.
+The astronomy is done by the Swiss Ephemeris (`pyswisseph`). The planets use
+its built-in "Moshier" mode, which needs no data files and is accurate to about
+one arcsecond between 1800 and 2100. Chiron is an asteroid, which Moshier mode
+does not cover, so it is read from the small data file in `ephe/`.
 """
 
-from datetime import datetime
+from datetime import datetime, timedelta
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import swisseph as swe
+
+EPHE_PATH = Path(__file__).resolve().parent / "ephe"
+
+
+def use_ephemeris_files():
+    """
+    Point the Swiss Ephemeris at our data files. The library keeps this
+    setting per thread, and a web server answers each request on its own
+    thread, so this is called at the start of every calculation rather than
+    once at import.
+    """
+    swe.set_ephe_path(str(EPHE_PATH))
+
+
+use_ephemeris_files()
 
 # --------------------------------------------------------------------------
 # Reference data
@@ -44,21 +60,31 @@ MODALITIES = {
     "Mutable": ["Gemini", "Virgo", "Sagittarius", "Pisces"],
 }
 
-# The bodies we calculate, in traditional order. swe.SUN, swe.MOON etc. are
-# just integer IDs the ephemeris library uses internally.
+# The bodies we calculate, in traditional order: (id, name, ephemeris id, glyph).
+# swe.SUN, swe.MOON etc. are just integer IDs the ephemeris library uses.
 BODIES = [
-    ("Sun", swe.SUN, "☉"),
-    ("Moon", swe.MOON, "☽"),
-    ("Mercury", swe.MERCURY, "☿"),
-    ("Venus", swe.VENUS, "♀"),
-    ("Mars", swe.MARS, "♂"),
-    ("Jupiter", swe.JUPITER, "♃"),
-    ("Saturn", swe.SATURN, "♄"),
-    ("Uranus", swe.URANUS, "♅"),
-    ("Neptune", swe.NEPTUNE, "♆"),
-    ("Pluto", swe.PLUTO, "♇"),
-    ("North Node", swe.TRUE_NODE, "☊"),
+    ("sun", "Sun", swe.SUN, "☉"),
+    ("moon", "Moon", swe.MOON, "☽"),
+    ("mercury", "Mercury", swe.MERCURY, "☿"),
+    ("venus", "Venus", swe.VENUS, "♀"),
+    ("mars", "Mars", swe.MARS, "♂"),
+    ("jupiter", "Jupiter", swe.JUPITER, "♃"),
+    ("saturn", "Saturn", swe.SATURN, "♄"),
+    ("uranus", "Uranus", swe.URANUS, "♅"),
+    ("neptune", "Neptune", swe.NEPTUNE, "♆"),
+    ("pluto", "Pluto", swe.PLUTO, "♇"),
+    ("chiron", "Chiron", swe.CHIRON, "⚷"),
+    ("north_node", "North Node", swe.TRUE_NODE, "☊"),
 ]
+
+# Bodies read from data files rather than Moshier's built-in theory.
+FILE_BODIES = {"chiron"}
+
+ANGLE_IDS = {
+    "Ascendant": "ascendant", "Midheaven": "midheaven",
+    "Descendant": "descendant", "Imum Coeli": "imum_coeli",
+}
+ANGLE_GLYPHS = {"Ascendant": "AC", "Midheaven": "MC", "Descendant": "DC", "Imum Coeli": "IC"}
 
 # Traditional (pre-telescope) rulerships. Note there are only seven rulers for
 # twelve signs, so five planets rule two signs each.
@@ -96,6 +122,13 @@ HOUSE_SYSTEMS = {
     "porphyry": (b"O", "Porphyry"),
     "regiomontanus": (b"R", "Regiomontanus"),
 }
+
+# Used when the requested system cannot be drawn at the birth latitude.
+FALLBACK_HOUSE_SYSTEM = "porphyry"
+
+
+class ChartInputError(ValueError):
+    """Bad input the user can fix: an unknown time zone, an impossible date."""
 
 
 # --------------------------------------------------------------------------
@@ -156,57 +189,116 @@ def classify(sign, table):
 # Step 1 — turn a birth moment into a Julian Day number
 # --------------------------------------------------------------------------
 
-def to_julian_day(date_string, time_string, timezone_name):
+def resolve_local_time(date_string, time_string, timezone_name, fold=0):
+    """
+    Build the birth moment in its own time zone, and say whether the clock
+    time was normal, skipped or repeated.
+
+    Twice a year, daylight saving breaks the clock:
+      - "nonexistent": in spring the clock jumps (02:00 -> 03:00), so 02:30
+        never happened. Someone may still have written it down.
+      - "ambiguous": in autumn the clock falls back, so 02:30 happened twice.
+        `fold=0` picks the first (daylight) one, `fold=1` the second.
+
+    Both are rare and both used to be answered silently. Now they are reported.
+    """
+    try:
+        zone = ZoneInfo(timezone_name)
+    except Exception as error:
+        raise ChartInputError(f"Unknown time zone: {timezone_name}") from error
+
+    try:
+        year, month, day = (int(part) for part in date_string.split("-"))
+        hour, minute = (int(part) for part in time_string.split(":")[:2])
+        local = datetime(year, month, day, hour, minute, tzinfo=zone, fold=fold)
+    except (ValueError, TypeError) as error:
+        raise ChartInputError(f"Not a valid date and time: {date_string} {time_string}") from error
+
+    first = local.replace(fold=0)
+    second = local.replace(fold=1)
+    if first.utcoffset() == second.utcoffset():
+        status = "ok"
+    else:
+        # A wall time that does not survive a round trip through UTC did not exist.
+        round_trip = first.astimezone(ZoneInfo("UTC")).astimezone(zone)
+        if round_trip.replace(tzinfo=None) != first.replace(tzinfo=None):
+            status = "nonexistent"
+        else:
+            status = "ambiguous"
+
+    return local, status
+
+
+def to_julian_day(local_moment):
     """
     Astronomy does not use calendars and time zones. It uses the Julian Day:
     one continuous count of days since 4713 BC. Every calculation below needs
     this number, so this conversion is the real first step of any chart.
 
-    date_string: "1995-06-15"
-    time_string: "14:30"
-    timezone_name: an IANA name such as "Europe/Berlin"
+    ZoneInfo handles daylight saving, including historical rule changes,
+    which is why we never add a fixed offset by hand.
     """
-    year, month, day = (int(part) for part in date_string.split("-"))
-    hour, minute = (int(part) for part in time_string.split(":"))
-
-    # Build the moment as the person actually experienced it, in their zone.
-    local_moment = datetime(
-        year, month, day, hour, minute, tzinfo=ZoneInfo(timezone_name)
-    )
-    # ZoneInfo handles daylight saving for us — this is why we do not just
-    # add a fixed offset by hand. A July birth and a January birth in Berlin
-    # are offset from UTC by different amounts.
     utc_moment = local_moment.astimezone(ZoneInfo("UTC"))
-
-    decimal_hours = utc_moment.hour + utc_moment.minute / 60
+    decimal_hours = utc_moment.hour + utc_moment.minute / 60 + utc_moment.second / 3600
     julian_day = swe.julday(
         utc_moment.year, utc_moment.month, utc_moment.day, decimal_hours
     )
-
     return julian_day, utc_moment
+
+
+def describe_offset(local_moment):
+    """'UTC−3', 'UTC+5:30' — the offset that was actually in force that day."""
+    offset = local_moment.utcoffset()
+    total_minutes = int(offset.total_seconds() // 60)
+    sign = "+" if total_minutes >= 0 else "−"
+    hours, minutes = divmod(abs(total_minutes), 60)
+    text = f"UTC{sign}{hours}" + (f":{minutes:02d}" if minutes else "")
+    return {
+        "utc_offset": text,
+        "utc_offset_minutes": total_minutes,
+        "daylight_saving": bool(local_moment.dst()),
+        "abbreviation": local_moment.tzname(),
+    }
 
 
 # --------------------------------------------------------------------------
 # Step 2 — where the planets were
 # --------------------------------------------------------------------------
 
-def calculate_bodies(julian_day):
-    """Ask the ephemeris for each body's zodiac longitude at that moment."""
-    # FLG_MOSEPH picks the built-in ephemeris (no data files needed).
-    # FLG_SPEED also returns how fast the body is moving, which is how we
-    # detect retrograde motion.
-    flags = swe.FLG_MOSEPH | swe.FLG_SPEED
+def body_longitude(julian_day, body_key, body_id):
+    """Longitude and daily speed of one body. Raises swe.Error if unavailable."""
+    if body_key in FILE_BODIES:
+        flags = swe.FLG_SWIEPH | swe.FLG_SPEED
+    else:
+        # FLG_MOSEPH picks the built-in ephemeris (no data files needed).
+        flags = swe.FLG_MOSEPH | swe.FLG_SPEED
+    # calc_ut returns six values: longitude, latitude, distance, and the
+    # speed of each of those. We only need the first and the fourth.
+    values, _status = swe.calc_ut(julian_day, body_id, flags)
+    return values[0], values[3]
 
+
+def calculate_bodies(julian_day, notes=None):
+    """Ask the ephemeris for each body's zodiac longitude at that moment."""
     bodies = []
-    for name, body_id, glyph in BODIES:
-        # calc_ut returns six values: longitude, latitude, distance, and the
-        # speed of each of those. We only need the first and the fourth.
-        values, _status = swe.calc_ut(julian_day, body_id, flags)
-        longitude, daily_speed = values[0], values[3]
+    for key, name, body_id, glyph in BODIES:
+        try:
+            longitude, daily_speed = body_longitude(julian_day, key, body_id)
+        except swe.Error:
+            # Chiron's data file covers 1800–2399. Outside that we say so
+            # instead of failing the whole chart.
+            if notes is not None:
+                notes.append({
+                    "code": "body_unavailable",
+                    "message": f"{name} could not be calculated for this date.",
+                })
+            continue
 
         position = split_position(longitude)
         bodies.append({
+            "id": key,
             "name": name,
+            "kind": "node" if "node" in key else "planet",
             "glyph": glyph,
             "longitude": round(normalise(longitude), 4),
             "speed": round(daily_speed, 4),
@@ -221,21 +313,56 @@ def calculate_bodies(julian_day):
 
     # The South Node is not calculated separately — it is always exactly
     # opposite the North Node, so we derive it. Cheaper and always consistent.
-    north = next(b for b in bodies if b["name"] == "North Node")
+    north = next(b for b in bodies if b["id"] == "north_node")
     south_longitude = normalise(north["longitude"] + 180)
+    south_position = split_position(south_longitude)
     bodies.append({
+        "id": "south_node",
         "name": "South Node",
+        "kind": "node",
         "glyph": "☋",
         "longitude": round(south_longitude, 4),
         "speed": north["speed"],
         "retrograde": north["retrograde"],
-        "element": classify(split_position(south_longitude)["sign"], ELEMENTS),
-        "modality": classify(split_position(south_longitude)["sign"], MODALITIES),
+        "element": classify(south_position["sign"], ELEMENTS),
+        "modality": classify(south_position["sign"], MODALITIES),
         "dignities": [],
-        **split_position(south_longitude),
+        **south_position,
     })
 
     return bodies
+
+
+GENERATIONAL_BODIES = {"uranus": swe.URANUS, "neptune": swe.NEPTUNE, "pluto": swe.PLUTO}
+
+
+def sign_period(julian_day, body_key):
+    """
+    When did a slow planet enter its current sign, and when did it finally
+    leave? This is what makes an outer-planet placement 'generational', so we
+    calculate it rather than printing dates from memory.
+
+    Retrograde motion makes planets cross a sign boundary up to three times,
+    so 'entered' means the first entry of that stay and 'left' the last exit:
+    we keep walking until the planet has been out of the sign for over a year.
+    """
+    body_id = GENERATIONAL_BODIES[body_key]
+    sign = int(body_longitude(julian_day, body_key, body_id)[0] // 30)
+    step, settle = 5.0, 400.0
+
+    def walk(direction):
+        last_inside, cursor = julian_day, julian_day
+        while abs(cursor - last_inside) < settle:
+            cursor += direction * step
+            if int(body_longitude(cursor, body_key, body_id)[0] // 30) == sign:
+                last_inside = cursor
+        return last_inside
+
+    def month(jd):
+        year, month_number, _day, _hour = swe.revjul(jd)
+        return f"{year}-{month_number:02d}"
+
+    return {"start": month(walk(-1)), "end": month(walk(+1))}
 
 
 def find_dignities(planet, sign):
@@ -247,7 +374,7 @@ def find_dignities(planet, sign):
     its exaltation. Less data to keep correct, and it shows the symmetry.
     """
     if planet not in RULERSHIPS.values() and planet not in EXALTATIONS.values():
-        return []  # Uranus, Neptune, Pluto and the Nodes have no traditional dignity
+        return []  # outer planets, Chiron and the Nodes have no traditional dignity
 
     sign_index = SIGNS.index(sign)
     opposite_sign = SIGNS[(sign_index + 6) % 12]
@@ -269,22 +396,37 @@ def find_dignities(planet, sign):
 # Step 3 — the houses
 # --------------------------------------------------------------------------
 
-def calculate_houses(julian_day, latitude, longitude, system_key):
+def calculate_houses(julian_day, latitude, longitude, system_key, notes=None):
     """
     Houses divide the sky by where the Earth was turned at that moment, so
     unlike planets they depend on birth *place* and are very sensitive to
     birth *time* — the whole frame rotates about 1° every four minutes.
 
-    Different house systems slice the sky differently. This is genuinely
-    contested territory, which is exactly why the site should let people
-    switch between systems instead of silently picking one.
+    Placidus and Koch cannot be constructed inside the polar circles: some
+    degrees of the zodiac never rise there. If the ephemeris refuses, we fall
+    back to Porphyry, which always works, and record why.
     """
     system_code, system_name = HOUSE_SYSTEMS[system_key]
-    cusps, ascmc = swe.houses(julian_day, latitude, longitude, system_code)
+    try:
+        cusps, ascmc = swe.houses(julian_day, latitude, longitude, system_code)
+    except swe.Error:
+        fallback_code, fallback_name = HOUSE_SYSTEMS[FALLBACK_HOUSE_SYSTEM]
+        cusps, ascmc = swe.houses(julian_day, latitude, longitude, fallback_code)
+        if notes is not None:
+            notes.append({
+                "code": "house_system_fallback",
+                "message": (
+                    f"{system_name} houses cannot be calculated at latitude "
+                    f"{latitude:.1f}°, inside the polar circle. "
+                    f"{fallback_name} houses are used instead."
+                ),
+            })
+        system_key, system_name = FALLBACK_HOUSE_SYSTEM, fallback_name
 
     houses = []
     for number, cusp_longitude in enumerate(cusps, start=1):
         houses.append({
+            "id": f"house_{number}",
             "number": number,
             "longitude": round(normalise(cusp_longitude), 4),
             **split_position(cusp_longitude),
@@ -298,11 +440,20 @@ def calculate_houses(julian_day, latitude, longitude, system_key):
         "Imum Coeli": normalise(ascmc[1] + 180),
     }
     formatted_angles = [
-        {"name": name, "longitude": round(normalise(value), 4), **split_position(value)}
+        {
+            "id": ANGLE_IDS[name],
+            "name": name,
+            "kind": "angle",
+            "glyph": ANGLE_GLYPHS[name],
+            "longitude": round(normalise(value), 4),
+            "element": classify(split_position(value)["sign"], ELEMENTS),
+            "modality": classify(split_position(value)["sign"], MODALITIES),
+            **split_position(value),
+        }
         for name, value in angles.items()
     ]
 
-    return houses, formatted_angles, system_name
+    return houses, formatted_angles, system_key, system_name
 
 
 def assign_house(body_longitude, houses):
@@ -331,54 +482,88 @@ def assign_house(body_longitude, houses):
 # Step 4 — aspects
 # --------------------------------------------------------------------------
 
-def calculate_aspects(bodies, include_minor=True):
-    """
-    Compare every body with every other body and record the meaningful angles.
+def _skip_pair(first, second):
+    """Pairs whose 'aspect' is true by definition, so it carries no information."""
+    # The Nodes are always exactly opposite each other, and the Ascendant and
+    # Midheaven are tied together by the geometry of the houses themselves.
+    return {first["id"], second["id"]} in ({"north_node", "south_node"}, {"ascendant", "midheaven"})
 
-    The nested loop uses `bodies[index + 1:]` so each pair is checked once —
-    Sun/Moon is the same aspect as Moon/Sun, and we do not want it twice.
+
+def find_aspect(first, second, include_minor):
+    """Return the aspect between two points, or None. Pure geometry."""
+    separation = angular_distance(first["longitude"], second["longitude"])
+    involves_angle = first.get("kind") == "angle" or second.get("kind") == "angle"
+
+    for name, exact_angle, base_orb, glyph, weight in ASPECTS:
+        if weight == "minor" and (not include_minor or involves_angle):
+            continue
+
+        orb = base_orb
+        # The Sun and Moon are given wider orbs by convention — they are the
+        # loudest bodies in the chart.
+        if first["id"] in ("sun", "moon") or second["id"] in ("sun", "moon"):
+            orb += 2
+
+        difference = abs(separation - exact_angle)
+        if difference <= orb:
+            return {
+                "aspect": name,
+                "glyph": glyph,
+                "weight": weight,
+                "exact_angle": exact_angle,
+                "actual_angle": round(separation, 2),
+                "orb": round(difference, 2),
+                "allowed_orb": orb,
+            }
+    return None
+
+
+def calculate_aspects(bodies, angles=None, include_minor=False):
     """
+    Compare every point with every other point and record the meaningful
+    angles. Each pair is checked once — Sun/Moon is the same as Moon/Sun.
+
+    The Ascendant and Midheaven are included as aspect targets (only major
+    aspects). The Descendant and IC are not, because an aspect to one of
+    them is already an aspect to its opposite.
+    """
+    points = list(bodies) + [a for a in (angles or []) if a["id"] in ("ascendant", "midheaven")]
     found = []
 
-    for first_index, first in enumerate(bodies):
-        for second in bodies[first_index + 1:]:
-            # The Nodes are always exactly opposite each other by definition,
-            # so that "opposition" carries no information. Skip it.
-            if {first["name"], second["name"]} == {"North Node", "South Node"}:
+    for first_index, first in enumerate(points):
+        for second in points[first_index + 1:]:
+            if _skip_pair(first, second):
                 continue
 
-            separation = angular_distance(first["longitude"], second["longitude"])
+            aspect = find_aspect(first, second, include_minor)
+            if aspect is None:
+                continue
+            # Anything opposite the North Node is conjunct the South Node, so
+            # report the axis once: via the North Node, plus conjunctions to
+            # the South Node, which matter in their own right.
+            if "south_node" in (first["id"], second["id"]) and aspect["aspect"] != "Conjunction":
+                continue
 
-            for name, exact_angle, base_orb, glyph, weight in ASPECTS:
-                if weight == "minor" and not include_minor:
-                    continue
-
-                orb = base_orb
-                # The Sun and Moon are given wider orbs by convention — they
-                # are the loudest bodies in the chart.
-                if first["name"] in ("Sun", "Moon") or second["name"] in ("Sun", "Moon"):
-                    orb += 2
-
-                difference = abs(separation - exact_angle)
-                if difference <= orb:
-                    found.append({
-                        "from": first["name"],
-                        "to": second["name"],
-                        "aspect": name,
-                        "glyph": glyph,
-                        "weight": weight,
-                        "exact_angle": exact_angle,
-                        "actual_angle": round(separation, 2),
-                        "orb": round(difference, 2),
-                        "allowed_orb": orb,
-                        # How exact the aspect is, 0–1. Tight aspects are
-                        # considered much stronger, so the UI can rank by this.
-                        "strength": round(1 - (difference / orb), 3),
-                        # An aspect is "applying" when the faster body is still
-                        # moving towards exactness, and "separating" once past.
-                        "phase": aspect_phase(first, second, exact_angle),
-                    })
-                    break  # a pair can only hold one aspect at a time
+            found.append({
+                "id": f"{first['id']}__{second['id']}",
+                "from": first["name"],
+                "to": second["name"],
+                "from_id": first["id"],
+                "to_id": second["id"],
+                **aspect,
+                # How exact the aspect is, 0–1. Tight aspects are considered
+                # much stronger, so the UI can rank by this.
+                "strength": round(1 - (aspect["orb"] / aspect["allowed_orb"]), 3),
+                # An aspect is "applying" when the faster body is still moving
+                # towards exactness, and "separating" once past. Angles turn
+                # with the Earth rather than moving along the zodiac, so the
+                # idea is not applied to them.
+                "phase": (
+                    aspect_phase(first, second, aspect["exact_angle"])
+                    if "speed" in first and "speed" in second else None
+                ),
+                "certainty": "certain",
+            })
 
     found.sort(key=lambda item: item["orb"])
     return found
@@ -405,17 +590,30 @@ def aspect_phase(first, second, exact_angle):
     return "applying" if later < now else "separating"
 
 
+def pair_separations(points):
+    """
+    The plain angular distance between every pair of points, so the frontend
+    can say "Venus and Saturn are 47° apart, which is not an aspect" without
+    doing any astronomy itself.
+    """
+    result = {}
+    for index, first in enumerate(points):
+        for second in points[index + 1:]:
+            key = "__".join(sorted((first["id"], second["id"])))
+            result[key] = round(angular_distance(first["longitude"], second["longitude"]), 2)
+    return result
+
+
 # --------------------------------------------------------------------------
 # Step 5 — patterns worth naming
 # --------------------------------------------------------------------------
 
 def summarise_balance(bodies):
     """
-    Count how the seven traditional planets plus the outer ones distribute
-    across elements and modalities. This is the sort of overview most free
-    sites skip, and it costs almost nothing to compute.
+    Count how the ten planets distribute across elements and modalities.
+    The Nodes and Chiron are points, not planets, so they are left out.
     """
-    counted = [b for b in bodies if b["name"] not in ("North Node", "South Node")]
+    counted = [b for b in bodies if b["id"] not in ("north_node", "south_node", "chiron")]
 
     elements = {key: 0 for key in ELEMENTS}
     modalities = {key: 0 for key in MODALITIES}
@@ -430,50 +628,155 @@ def summarise_balance(bodies):
 
 
 # --------------------------------------------------------------------------
+# Unknown birth time
+# --------------------------------------------------------------------------
+
+def day_range_check(bodies, aspects, date_string, timezone_name, include_minor):
+    """
+    Without a birth time we calculate for local noon, then also for the very
+    start and end of that day. Anything that changes across the day is marked
+    uncertain rather than presented as fact:
+
+      - a body whose sign differs between midnight and midnight (usually the
+        Moon, which moves about 13° a day), and
+      - an aspect that is not within orb at both ends of the day.
+    """
+    zone = ZoneInfo(timezone_name)
+    year, month, day = (int(part) for part in date_string.split("-"))
+    start = datetime(year, month, day, 0, 0, tzinfo=zone)
+    end = start + timedelta(hours=23, minutes=59)
+
+    edges = []
+    for moment in (start, end):
+        julian_day, _ = to_julian_day(moment)
+        edges.append({b["id"]: b for b in calculate_bodies(julian_day)})
+
+    for body in bodies:
+        signs = []
+        for edge in edges:
+            sign = edge[body["id"]]["sign"]
+            if sign not in signs:
+                signs.append(sign)
+        if body["sign"] not in signs:
+            signs.insert(1, body["sign"])
+        body["possible_signs"] = signs
+        body["sign_uncertain"] = len(signs) > 1
+        body["day_range"] = [edges[0][body["id"]]["formatted"], edges[1][body["id"]]["formatted"]]
+
+    for aspect in aspects:
+        holds_all_day = all(
+            find_aspect(edge[aspect["from_id"]], edge[aspect["to_id"]], include_minor)
+            and find_aspect(edge[aspect["from_id"]], edge[aspect["to_id"]], include_minor)["aspect"] == aspect["aspect"]
+            for edge in edges
+        )
+        aspect["certainty"] = "certain" if holds_all_day else "uncertain"
+
+
+# --------------------------------------------------------------------------
 # The one function the web layer actually calls
 # --------------------------------------------------------------------------
 
 def calculate_chart(date, time, timezone, latitude, longitude,
-                    house_system="placidus", include_minor_aspects=True):
-    """Run the whole pipeline and return one JSON-ready dictionary."""
+                    house_system="placidus", include_minor_aspects=False,
+                    time_known=True, fold=0):
+    """
+    Run the whole pipeline and return one JSON-ready dictionary.
 
+    time_known=False calculates for local noon, leaves out the houses and
+    angles (they depend entirely on the exact time), and marks anything that
+    could differ across the day as uncertain.
+    """
     if house_system not in HOUSE_SYSTEMS:
-        raise ValueError(f"Unknown house system: {house_system}")
+        raise ChartInputError(f"Unknown house system: {house_system}")
 
-    julian_day, utc_moment = to_julian_day(date, time, timezone)
+    use_ephemeris_files()
+    notes = []
+    effective_time = time if time_known else "12:00"
+    local_moment, time_status = resolve_local_time(date, effective_time, timezone, fold)
 
-    bodies = calculate_bodies(julian_day)
-    houses, angles, system_name = calculate_houses(
-        julian_day, latitude, longitude, house_system
-    )
+    if time_known and time_status == "nonexistent":
+        notes.append({
+            "code": "nonexistent_time",
+            "message": (
+                f"{time} did not exist on {date} in {timezone}: the clocks jumped "
+                "forward for daylight saving. It has been read as the time shown "
+                "before the change, which is the same moment as one hour later on "
+                "the new clock. Please check the birth record."
+            ),
+        })
+    if time_known and time_status == "ambiguous":
+        notes.append({
+            "code": "ambiguous_time",
+            "message": (
+                f"{time} happened twice on {date} in {timezone}, because the clocks "
+                "went back. The "
+                + ("first (daylight-saving) occurrence" if fold == 0 else "second (standard-time) occurrence")
+                + " is used. You can switch to the other one."
+            ),
+        })
 
-    # Houses are calculated after the bodies, so we attach them afterwards.
+    julian_day, utc_moment = to_julian_day(local_moment)
+
+    bodies = calculate_bodies(julian_day, notes)
     for body in bodies:
-        body["house"] = assign_house(body["longitude"], houses)
+        if body["id"] in GENERATIONAL_BODIES:
+            body["sign_period"] = sign_period(julian_day, body["id"])
 
-    aspects = calculate_aspects(bodies, include_minor=include_minor_aspects)
+    houses, angles, used_system_key, system_name = [], [], house_system, None
+    if time_known:
+        houses, angles, used_system_key, system_name = calculate_houses(
+            julian_day, latitude, longitude, house_system, notes
+        )
+        # Houses are calculated after the bodies, so we attach them afterwards.
+        for body in bodies:
+            body["house"] = assign_house(body["longitude"], houses)
+        for angle in angles:
+            angle["house"] = assign_house(angle["longitude"], houses)
+    else:
+        for body in bodies:
+            body["house"] = None
+        notes.append({
+            "code": "time_unknown",
+            "message": (
+                "Without a birth time, the Ascendant, Midheaven and houses cannot be "
+                "calculated, so they are left out. Planets are shown for noon; "
+                "anything that changes during the day is marked as uncertain."
+            ),
+        })
+
+    aspects = calculate_aspects(bodies, angles, include_minor=include_minor_aspects)
+
+    if not time_known:
+        day_range_check(bodies, aspects, date, timezone, include_minor_aspects)
 
     return {
         "input": {
             "date": date,
-            "time": time,
+            "time": time if time_known else None,
+            "time_known": time_known,
             "timezone": timezone,
             "latitude": latitude,
             "longitude": longitude,
             "house_system": system_name,
+            "house_system_key": used_system_key if time_known else None,
         },
-        # Showing the working is the whole point of this project, so the raw
+        # Showing the working is part of the point of this project, so the raw
         # astronomical inputs go out with the results.
         "computation": {
+            "local": local_moment.strftime("%Y-%m-%d %H:%M"),
             "utc": utc_moment.strftime("%Y-%m-%d %H:%M UTC"),
             "julian_day": round(julian_day, 6),
-            "ephemeris": "Swiss Ephemeris (Moshier)",
+            "time_status": time_status if time_known else "unknown",
+            "ephemeris": "Swiss Ephemeris (Moshier; Chiron from seas_18)",
+            **describe_offset(local_moment),
         },
         "bodies": bodies,
         "houses": houses,
         "angles": angles,
         "aspects": aspects,
+        "separations": pair_separations(bodies + angles),
         "balance": summarise_balance(bodies),
+        "notes": notes,
     }
 
 
@@ -481,6 +784,10 @@ def calculate_chart(date, time, timezone, latitude, longitude,
 # the maths without starting a web server at all.
 if __name__ == "__main__":
     import json
+    import sys
+
+    # The Windows console defaults to an encoding without the planet glyphs.
+    sys.stdout.reconfigure(encoding="utf-8")
 
     sample = calculate_chart(
         date="1995-06-15",

@@ -1,0 +1,152 @@
+{
+  "uranus": {
+    "Aries": {
+      "text": "This generation is associated with pioneering independence: a restless urge to start over and act alone.",
+      "everyday": "You might feel a strong need to do things your own way, even if it means starting from scratch."
+    },
+    "Taurus": {
+      "text": "This generation is associated with rethinking money, resources, food and the relationship with nature.",
+      "everyday": "You might have unusual ideas about money, possessions or living close to nature."
+    },
+    "Gemini": {
+      "text": "This generation is associated with revolutions in communication, technology and ideas.",
+      "everyday": "You might be drawn to new ways of learning and sharing information."
+    },
+    "Cancer": {
+      "text": "This generation is associated with changing ideas of family and home.",
+      "everyday": "You might have built a family or home life quite different from the one you grew up with."
+    },
+    "Leo": {
+      "text": "This generation is associated with new forms of self-expression, youth culture and personal freedom.",
+      "everyday": "You might value individual creativity and self-expression very highly."
+    },
+    "Virgo": {
+      "text": "This generation is associated with new approaches to work, health and technology in daily life.",
+      "everyday": "You might be drawn to improving systems, routines or health in unconventional ways."
+    },
+    "Libra": {
+      "text": "This generation is associated with changing ideas about relationships, marriage and equality.",
+      "everyday": "You might value freedom and equality within relationships."
+    },
+    "Scorpio": {
+      "text": "This generation is associated with breaking taboos around sex, power and psychology.",
+      "everyday": "You might be comfortable talking about topics others find uncomfortable."
+    },
+    "Sagittarius": {
+      "text": "This generation is associated with global thinking, travel and questioning traditional beliefs.",
+      "everyday": "You might feel at home across cultures and sceptical of rigid belief systems."
+    },
+    "Capricorn": {
+      "text": "This generation is associated with challenging institutions and rebuilding structures.",
+      "everyday": "You might question authority while also wanting to build something lasting and better."
+    },
+    "Aquarius": {
+      "text": "This generation is associated with technology, networks and a strong sense of individuality within the collective.",
+      "everyday": "You might feel naturally at home with technology and online communities."
+    },
+    "Pisces": {
+      "text": "This generation is associated with new forms of imagination, spirituality and digital dreamworlds.",
+      "everyday": "You might be drawn to creative, spiritual or virtual worlds."
+    }
+  },
+  "neptune": {
+    "Aries": {
+      "text": "This generation's ideals are associated with courage and new beginnings.",
+      "everyday": "You might idealise bold action and the courage to start again."
+    },
+    "Taurus": {
+      "text": "This generation's ideals are associated with nature, beauty and material security.",
+      "everyday": "You might idealise simplicity and closeness to nature."
+    },
+    "Gemini": {
+      "text": "This generation's ideals are associated with communication and new ideas.",
+      "everyday": "You might idealise knowledge and connection."
+    },
+    "Cancer": {
+      "text": "This generation's ideals are associated with home, family and the homeland.",
+      "everyday": "You might idealise family and belonging."
+    },
+    "Leo": {
+      "text": "This generation's ideals are associated with glamour, cinema and creative heroism.",
+      "everyday": "You might idealise creativity and romance."
+    },
+    "Virgo": {
+      "text": "This generation's ideals are associated with service, work and health.",
+      "everyday": "You might idealise duty and practical help."
+    },
+    "Libra": {
+      "text": "This generation's ideals are associated with peace, love and harmonious relationships.",
+      "everyday": "You might idealise romance and peace."
+    },
+    "Scorpio": {
+      "text": "This generation's ideals are associated with transformation, psychology and intensity.",
+      "everyday": "You might be drawn to depth, mystery and inner change."
+    },
+    "Sagittarius": {
+      "text": "This generation's ideals are associated with travel, spirituality and a global outlook.",
+      "everyday": "You might idealise freedom, travel and finding truth."
+    },
+    "Capricorn": {
+      "text": "This generation's ideals are associated with success, structure and practical idealism, along with disillusion with institutions.",
+      "everyday": "You might idealise achievement while doubting the systems that reward it."
+    },
+    "Aquarius": {
+      "text": "This generation's ideals are associated with community, technology and a connected world.",
+      "everyday": "You might idealise online communities and collective causes."
+    },
+    "Pisces": {
+      "text": "This generation's ideals are associated with compassion, imagination and dissolving boundaries.",
+      "everyday": "You might be highly imaginative and sensitive to the world's suffering."
+    }
+  },
+  "pluto": {
+    "Aries": {
+      "text": "This generation is associated with transforming the world through raw courage and self-assertion.",
+      "everyday": "You might feel intense about independence and personal power."
+    },
+    "Taurus": {
+      "text": "This generation is associated with transforming wealth, land and resources.",
+      "everyday": "You might feel intense about security and possessions."
+    },
+    "Gemini": {
+      "text": "This generation is associated with transforming communication and ideas.",
+      "everyday": "You might feel the power of words very strongly."
+    },
+    "Cancer": {
+      "text": "This generation is associated with profound changes to home, family and nation.",
+      "everyday": "You might feel intense about family and protecting what's yours."
+    },
+    "Leo": {
+      "text": "This generation is associated with transforming self-expression and personal power.",
+      "everyday": "You might feel intense about recognition and self-expression."
+    },
+    "Virgo": {
+      "text": "This generation is associated with transforming work, health and technology.",
+      "everyday": "You might feel intense about doing things well and improving systems."
+    },
+    "Libra": {
+      "text": "This generation is associated with transforming relationships, marriage and justice.",
+      "everyday": "You might feel intense about fairness and relationships."
+    },
+    "Scorpio": {
+      "text": "This generation is associated with confronting taboos, power and psychological depth.",
+      "everyday": "You might feel very comfortable with intensity and hidden truths."
+    },
+    "Sagittarius": {
+      "text": "This generation is associated with transforming beliefs, education and global connection.",
+      "everyday": "You might feel intense about truth, beliefs and freedom."
+    },
+    "Capricorn": {
+      "text": "This generation is associated with transforming institutions, power structures and authority.",
+      "everyday": "You might feel intense about how power and responsibility are used."
+    },
+    "Aquarius": {
+      "text": "This generation is associated with transforming technology, communities and collective power.",
+      "everyday": "You might feel intense about the future and the power of groups."
+    },
+    "Pisces": {
+      "text": "This generation is associated with transforming spirituality, imagination and compassion.",
+      "everyday": "You might feel intense about the spiritual or imaginative side of life."
+    }
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "Aries": {
+    "glyph": "♈", "dates": "about 21 March – 19 April",
+    "one_liner": "The starter: direct, brave, impatient.",
+    "description": "Aries opens the zodiac, and it has the energy of a beginning: direct, quick, brave and impatient. It's a [[Fire]] sign, so it runs on enthusiasm, and a [[Cardinal]] sign, so it likes to start things. Aries would rather try and fail than wait and wonder. Its challenge is follow-through, and remembering that not everything is a race.",
+    "style": "directly and quickly, with a preference for going first and asking questions later",
+    "strengths": "courage, honesty, initiative",
+    "challenges": "impatience, bluntness, starting more than you finish",
+    "drawn_to": "Partners who are bold, direct and a bit of a challenge may appeal to you, people who say what they want and push you to act.",
+    "roots": "You may need a home where you have independence and space to move, and your family background may have taught you to stand up for yourself early.",
+    "comfort_zone": "Your fallback is to act alone and act fast. Independence is a genuine talent, but it can become a habit of not asking for help."
+  },
+  "Taurus": {
+    "glyph": "♉", "dates": "about 20 April – 20 May",
+    "one_liner": "The builder: steady, sensual, loyal.",
+    "description": "Taurus is an [[Earth]] sign and a [[Fixed]] one: grounded, patient and very hard to rush. It's tied to the body and the senses (food, touch, comfort, nature) and to building something solid over time. Taurus is loyal and dependable. Its challenge is that the love of stability can turn into stubbornness when change is actually needed.",
+    "style": "steadily and sensually, at your own pace, with an eye on what will last",
+    "strengths": "patience, reliability, a strong sense of what you value",
+    "challenges": "stubbornness, resistance to change, comfort over growth",
+    "drawn_to": "Partners who are calm, loyal and physically present may appeal to you, people who make you feel safe rather than swept away.",
+    "roots": "You may need a home that is comfortable and beautiful in a physical way, and a family background where stability, or the lack of it, left a strong mark.",
+    "comfort_zone": "Your fallback is to hold on to what is known and safe. Steadiness is a gift, but staying put can become a way to avoid change."
+  },
+  "Gemini": {
+    "glyph": "♊", "dates": "about 21 May – 20 June",
+    "one_liner": "The communicator: curious, quick, versatile.",
+    "description": "Gemini is an [[Air]] sign and a [[Mutable]] one, which makes it the zodiac's most restless mind: curious, talkative, quick to learn and quick to get bored. It's symbolised by twins because it likes having two (or ten) options open. Gemini connects people and ideas. Its challenge is depth: following one thread all the way through.",
+    "style": "quickly and curiously, from several angles at once",
+    "strengths": "curiosity, wit, adaptability, connecting ideas",
+    "challenges": "restlessness, scattered focus, talking around a feeling",
+    "drawn_to": "Partners who are witty, curious and good company in conversation may appeal to you, people who keep your mind awake.",
+    "roots": "You may need a home full of books, talk and coming and going, and your family may have been one where words and ideas mattered.",
+    "comfort_zone": "Your fallback is to gather more information and keep options open. Curiosity is a strength, but it can become a way of never committing."
+  },
+  "Cancer": {
+    "glyph": "♋", "dates": "about 21 June – 22 July",
+    "one_liner": "The protector: caring, intuitive, loyal to its own.",
+    "description": "Cancer is a [[Water]] sign and a [[Cardinal]] one: emotional, intuitive and protective, with a strong instinct to look after people. Like the crab, it has a tough shell and a soft inside. Cancer remembers everything and takes home and family very seriously, whatever family means to it. Its challenge is mood, and the tendency to retreat into the shell when hurt.",
+    "style": "protectively and intuitively, guided by mood and memory",
+    "strengths": "care, loyalty, emotional intelligence, memory",
+    "challenges": "moodiness, over-protectiveness, holding on to the past",
+    "drawn_to": "Partners who are nurturing, emotionally available and family-minded may appeal to you, people who make you feel looked after.",
+    "roots": "Home and family are likely to matter enormously to you. You may need a home that feels like a refuge, filled with memories.",
+    "comfort_zone": "Your fallback is to look after others and stay close to home. Care is a gift, but it can become a way of avoiding the wider world."
+  },
+  "Leo": {
+    "glyph": "♌", "dates": "about 23 July – 22 August",
+    "one_liner": "The performer: warm, generous, proud.",
+    "description": "Leo is a [[Fire]] sign and a [[Fixed]] one, and it's ruled by the Sun itself: warm, generous, creative and proud. Leo wants to be seen and appreciated, and it gives that warmth back to others freely. It has a strong sense of loyalty and play. Its challenge is that the need for recognition can make criticism land very hard.",
+    "style": "warmly and wholeheartedly, with a natural sense of occasion",
+    "strengths": "warmth, creativity, generosity, confidence",
+    "challenges": "pride, needing applause, taking things personally",
+    "drawn_to": "Partners who are warm, expressive and confident may appeal to you, people who make life feel like an occasion.",
+    "roots": "You may need a home you're proud of, a place to host and be warm in, and a family where you felt seen, or wished you had.",
+    "comfort_zone": "Your fallback is to take the stage and shine on your own. Confidence is a gift, but it can become a need to always be the centre."
+  },
+  "Virgo": {
+    "glyph": "♍", "dates": "about 23 August – 22 September",
+    "one_liner": "The craftsperson: precise, useful, observant.",
+    "description": "Virgo is an [[Earth]] sign and a [[Mutable]] one: practical, observant, analytical and quietly helpful. It notices what others miss, and it likes things to work properly. Virgo shows love by being useful. Its challenge is perfectionism, worrying, and turning a critical eye on itself.",
+    "style": "carefully and practically, noticing the details others skip",
+    "strengths": "precision, usefulness, analysis, humility",
+    "challenges": "perfectionism, worry, self-criticism",
+    "drawn_to": "Partners who are competent, thoughtful and reliable in small ways may appeal to you, people who show love through what they do.",
+    "roots": "You may need a home that is orderly and functional, and a family background where being useful or getting things right was important.",
+    "comfort_zone": "Your fallback is to analyse, fix and organise. Competence is a gift, but it can become a way to avoid trusting the bigger picture."
+  },
+  "Libra": {
+    "glyph": "♎", "dates": "about 23 September – 22 October",
+    "one_liner": "The diplomat: fair, gracious, relationship-minded.",
+    "description": "Libra is an [[Air]] sign and a [[Cardinal]] one, symbolised by the scales: it's about balance, fairness, beauty and relationships. Libra sees every side of an argument and wants things to feel harmonious, between people and in surroundings. Its challenge is indecision, and keeping the peace at the cost of saying what it really thinks.",
+    "style": "diplomatically and gracefully, always weighing the other side",
+    "strengths": "fairness, tact, taste, cooperation",
+    "challenges": "indecision, people-pleasing, avoiding conflict",
+    "drawn_to": "Partners who are gracious, fair-minded and socially at ease may appeal to you, people who bring harmony and beauty into your life.",
+    "roots": "You may need a home that is beautiful and peaceful, and a family background where keeping the peace, or the lack of it, shaped you.",
+    "comfort_zone": "Your fallback is to adapt to other people and keep the peace. Diplomacy is a gift, but it can become a way of losing yourself."
+  },
+  "Scorpio": {
+    "glyph": "♏", "dates": "about 23 October – 21 November",
+    "one_liner": "The investigator: intense, private, loyal.",
+    "description": "Scorpio is a [[Water]] sign and a [[Fixed]] one: emotionally deep, intense, private and fiercely loyal. It's interested in what's under the surface: secrets, motives, intimacy, power. Scorpio doesn't do anything halfway. Its challenge is trust: letting people in, and letting things go.",
+    "style": "intensely and privately, all or nothing",
+    "strengths": "depth, loyalty, perception, resilience",
+    "challenges": "jealousy, secrecy, difficulty letting go",
+    "drawn_to": "Partners who are intense, emotionally honest and a little mysterious may appeal to you, people who aren't afraid of depth.",
+    "roots": "You may need a home that is private and safe, and your family background may have involved strong emotions or things that weren't spoken about.",
+    "comfort_zone": "Your fallback is control and emotional intensity. Depth is a gift, but it can become a habit of crisis or suspicion."
+  },
+  "Sagittarius": {
+    "glyph": "♐", "dates": "about 22 November – 21 December",
+    "one_liner": "The explorer: free, optimistic, philosophical.",
+    "description": "Sagittarius is a [[Fire]] sign and a [[Mutable]] one, symbolised by the archer aiming at a distant target. It's adventurous, optimistic, honest and hungry for meaning, whether through travel, study, belief or humour. Sagittarius needs freedom. Its challenge is restlessness, overpromising, and bluntness that it calls honesty.",
+    "style": "boldly and optimistically, looking for the bigger picture",
+    "strengths": "optimism, honesty, adventure, vision",
+    "challenges": "restlessness, overpromising, tactlessness",
+    "drawn_to": "Partners who are adventurous, open-minded and funny may appeal to you, people who widen your world.",
+    "roots": "You may need a home that feels open and free, maybe full of books or reminders of other places, and a family where beliefs or travel mattered.",
+    "comfort_zone": "Your fallback is to have opinions and look at the big picture. Vision is a gift, but it can become a way to skip the details and the listening."
+  },
+  "Capricorn": {
+    "glyph": "♑", "dates": "about 22 December – 19 January",
+    "one_liner": "The strategist: ambitious, patient, responsible.",
+    "description": "Capricorn is an [[Earth]] sign and a [[Cardinal]] one, symbolised by the mountain goat that climbs slowly and surely. It's ambitious, disciplined, practical and responsible, with a dry sense of humour. Capricorn plays the long game and earns its place. Its challenge is being too serious, too self-reliant, or measuring its worth only by achievement.",
+    "style": "patiently and strategically, with the long game in mind",
+    "strengths": "discipline, responsibility, persistence, realism",
+    "challenges": "rigidity, pessimism, overworking",
+    "drawn_to": "Partners who are mature, dependable and ambitious may appeal to you, people who take life and commitment seriously.",
+    "roots": "You may need a home with structure and a sense of permanence, and you may have grown up with responsibility or high expectations.",
+    "comfort_zone": "Your fallback is to work hard and stay in control. Discipline is a gift, but it can become a way of never resting or never needing anyone."
+  },
+  "Aquarius": {
+    "glyph": "♒", "dates": "about 20 January – 18 February",
+    "one_liner": "The innovator: independent, original, community-minded.",
+    "description": "Aquarius is an [[Air]] sign and a [[Fixed]] one: independent, inventive, idealistic and interested in people as a group, in friends, communities, causes and the future. It values freedom and originality, and it's comfortable being the odd one out. Its challenge is emotional distance, and holding on to its own ideas very firmly.",
+    "style": "independently and inventively, on your own terms",
+    "strengths": "originality, independence, fairness, vision for the future",
+    "challenges": "detachment, contrariness, stubborn ideals",
+    "drawn_to": "Partners who are unusual, independent and good friends first may appeal to you, people who give you space and surprise you.",
+    "roots": "You may need a home with freedom and room to be unusual, and your family may have been unconventional in some way.",
+    "comfort_zone": "Your fallback is to stay detached and independent. Objectivity is a gift, but it can become a way of not feeling things up close."
+  },
+  "Pisces": {
+    "glyph": "♓", "dates": "about 19 February – 20 March",
+    "one_liner": "The dreamer: imaginative, compassionate, fluid.",
+    "description": "Pisces is a [[Water]] sign and a [[Mutable]] one, the last sign of the zodiac: imaginative, compassionate, intuitive and porous to the moods around it. It's associated with art, music, spirituality and empathy. Pisces understands without being told. Its challenge is boundaries, and escaping when reality feels too sharp.",
+    "style": "fluidly and imaginatively, following feeling more than plan",
+    "strengths": "compassion, imagination, intuition, acceptance",
+    "challenges": "weak boundaries, escapism, avoiding hard choices",
+    "drawn_to": "Partners who are gentle, imaginative and emotionally attuned may appeal to you, people who make life feel a bit like a dream.",
+    "roots": "You may need a home that feels like a sanctuary, quiet and soft, and your family background may have been emotionally fluid or hard to pin down.",
+    "comfort_zone": "Your fallback is to drift, imagine and absorb other people's feelings. Empathy is a gift, but it can become a way of avoiding your own path."
+  }
+}
