@@ -107,5 +107,15 @@ gap, a glossary term is missing, or a point/sign combination has no text.
   chart falls back to Porphyry and says so.
 - Without a birth time, the chart uses noon, hides houses and angles, and marks
   anything that changes across the day (often the Moon's sign) as uncertain.
-- The Swiss Ephemeris is dual-licensed (AGPL or commercial). Check its licence
-  before publishing this app.
+
+## Licence
+
+- **Code:** [GNU AGPL-3.0](LICENSE). The chart calculations use the
+  [Swiss Ephemeris](https://www.astro.com/swisseph/), which is dual-licensed
+  (AGPL or commercial); this project uses it under the AGPL. If you run a
+  modified version of this app for other people, you must offer them its
+  source code.
+- **Interpretation texts** (`interpretations/content/*.json`):
+  [CC BY-NC-SA 4.0](interpretations/content/LICENSE.md). Free to share and
+  adapt for non-commercial use, with credit; ask for commercial use.
+- **City data:** [GeoNames](https://www.geonames.org), CC BY 4.0.
