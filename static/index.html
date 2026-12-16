@@ -17,6 +17,19 @@
 
 <canvas id="sky" aria-hidden="true"></canvas>
 
+<nav class="site-nav" id="site-nav" aria-label="Main">
+  <a class="site-brand" href="#/chart">Natal</a>
+  <div class="site-links">
+    <a href="#/chart" data-route="chart">My Birth Chart</a>
+    <a href="#/synastry" data-route="synastry">Synastry</a>
+    <a href="#/degrees" data-route="degrees">Degree Analysis</a>
+    <a href="#/transits" data-route="transits">Current Transits</a>
+    <a href="#/relationship-transits" data-route="relationship-transits">Relationship Transits</a>
+    <a href="#/library" data-route="library">My Saved Charts</a>
+  </div>
+  <span class="site-user" id="site-user"></span>
+</nav>
+
 <!-- ===================================================================== -->
 <!-- 1. Entry: birth data                                                   -->
 <!-- ===================================================================== -->
@@ -40,75 +53,13 @@
     </ol>
   </div>
 
-  <form id="birth-form" class="card form" novalidate>
-    <div class="field-row">
-      <div class="field">
-        <label for="date">Date of birth</label>
-        <input type="date" id="date" name="date" required min="1800-01-01" max="2100-12-31">
-      </div>
-      <div class="field">
-        <label for="time">Time of birth <span class="hint">local clock time</span></label>
-        <input type="time" id="time" name="time" required>
-      </div>
-    </div>
-
-    <label class="toggle">
-      <input type="checkbox" id="time-unknown">
-      <span>I don't know my birth time</span>
-    </label>
-    <p id="time-unknown-note" class="note" hidden>
-      That's fine. You'll still see your planets in their signs. Without a time, the Ascendant
-      and the houses can't be calculated, and if the Moon changed sign that day we'll show both options.
-    </p>
-
-    <div class="field combobox" id="place-field">
-      <label for="place">Place of birth</label>
-      <input type="text" id="place" name="place" autocomplete="off" spellcheck="false"
-             placeholder="Start typing a city…"
-             role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="place-list">
-      <ul id="place-list" class="listbox" role="listbox" hidden></ul>
-      <p id="place-status" class="note" aria-live="polite"></p>
-    </div>
-
-    <div id="place-confirm" class="confirm" hidden aria-live="polite"></div>
-
-    <fieldset id="fold-choice" class="fold" hidden>
-      <legend>This clock time happened twice that night (the clocks went back). Which one?</legend>
-      <label><input type="radio" name="fold" value="0" checked> The first one, before the change</label>
-      <label><input type="radio" name="fold" value="1"> The second one, after the change</label>
-    </fieldset>
-
-    <details class="advanced" id="advanced">
-      <summary>Advanced: coordinates and house system</summary>
-      <div class="field-row">
-        <div class="field">
-          <label for="latitude">Latitude <span class="hint">north +, south −</span></label>
-          <input type="number" id="latitude" step="0.0001" min="-90" max="90" inputmode="decimal">
-        </div>
-        <div class="field">
-          <label for="longitude">Longitude <span class="hint">east +, west −</span></label>
-          <input type="number" id="longitude" step="0.0001" min="-180" max="180" inputmode="decimal">
-        </div>
-      </div>
-      <p class="note">Typing coordinates replaces the place search. The time zone is still found for you.</p>
-      <div class="field">
-        <label for="house-system">House system</label>
-        <select id="house-system"></select>
-        <p class="note">Placidus is the modern default; Whole Sign is the oldest. They can place a planet in different houses.</p>
-      </div>
-    </details>
-
-    <p id="form-error" class="form-error" role="alert"></p>
-
-    <button type="submit" id="reveal" class="button button--primary">
-      <span>Reveal my sky</span>
-    </button>
-  </form>
+  <form id="birth-form" class="card form" novalidate></form>
+  <p class="framing guest-note">No account needed. What you type stays in this page's memory unless you choose to save it.</p>
 
   <p class="framing">Astrology is a symbolic language for self-reflection. It is not a science and it
     doesn't predict anything. The positions are real astronomy; the meanings are tradition.<br>
-    City data: <a href="https://www.geonames.org" style="color:inherit">GeoNames</a> (CC BY 4.0).
-    <a href="https://github.com/anaclaraip/understand-your-birthchart" style="color:inherit">Source code</a> (AGPL-3.0).</p>
+    City data: <a class="quiet-link" href="https://www.geonames.org">GeoNames</a> (CC BY 4.0).
+    <a class="quiet-link" href="https://github.com/anaclaraip/understand-your-birthchart">Source code</a> (AGPL-3.0).</p>
 </main>
 
 <!-- ===================================================================== -->
@@ -118,7 +69,12 @@
   <header class="topbar">
     <button type="button" class="link-button" id="new-chart">← New chart</button>
     <p class="topbar-title" id="chart-title"></p>
-    <button type="button" class="link-button" id="open-numbers">The numbers</button>
+    <div class="topbar-actions">
+      <button type="button" class="link-button" id="save-chart">Save…</button>
+      <button type="button" class="link-button" id="to-degrees">Degrees</button>
+      <button type="button" class="link-button" id="to-transits">Transits</button>
+      <button type="button" class="link-button" id="open-numbers">The numbers</button>
+    </div>
   </header>
 
   <div id="notes" class="notes" role="status"></div>
@@ -140,6 +96,36 @@
   </div>
 </div>
 
+<!-- ===================================================================== -->
+<!-- 3. The other features, one section each (filled in by views/*.js)      -->
+<!-- ===================================================================== -->
+<section id="view-synastry" class="view" hidden></section>
+<section id="view-degrees" class="view" hidden></section>
+<section id="view-transits" class="view" hidden></section>
+<section id="view-relationship-transits" class="view" hidden></section>
+<section id="view-library" class="view" hidden></section>
+
+<!-- Add or edit a person (shared by every picker and the library). -->
+<dialog id="person-dialog" class="numbers person-dialog" aria-labelledby="person-dialog-title">
+  <div class="numbers-head">
+    <h2 class="dialog-title" id="person-dialog-title">Add a person</h2>
+    <button type="button" class="link-button dialog-close" aria-label="Close">Close ✕</button>
+  </div>
+  <div class="dialog-body">
+    <p class="note dialog-note"></p>
+    <form class="person-form"></form>
+  </div>
+</dialog>
+
+<!-- Saving the chart on screen: an explicit choice, never automatic. -->
+<dialog id="save-dialog" class="numbers save-dialog" aria-labelledby="save-dialog-title">
+  <div class="numbers-head">
+    <h2 id="save-dialog-title">Save this chart?</h2>
+    <button type="button" class="link-button dialog-close" aria-label="Close">Close ✕</button>
+  </div>
+  <div class="dialog-body" id="save-body"></div>
+</dialog>
+
 <!-- The raw working, for people who want to check the numbers. -->
 <dialog id="numbers" class="numbers">
   <form method="dialog" class="numbers-head">
@@ -152,16 +138,6 @@
 <div id="term-tip" class="term-tip" role="tooltip" hidden></div>
 
 <script type="module" src="js/main.js"></script>
-<script>
-  /* A plain (non-module) script, so it still runs when the page is opened as a
-     file and the modules above are blocked. If the app hasn't started within a
-     few seconds, or its API doesn't answer, say why instead of failing silently. */
-  (function () {
-    function warn() { document.getElementById("server-warning").hidden = false; }
-    if (location.protocol === "file:") { warn(); return; }
-    setTimeout(function () { if (!window.__natal) warn(); }, 4000);
-    fetch("/api/house-systems").then(function (r) { if (!r.ok) warn(); }).catch(warn);
-  })();
-</script>
+<script src="js/server-check.js"></script>
 </body>
 </html>

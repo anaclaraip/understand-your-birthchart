@@ -6,3 +6,6 @@ __pycache__/
 
 # Generated city atlas (rebuilt by tools/build_places_db.py / start.bat)
 data/places.sqlite
+
+# Account database and encryption key: private, never commit
+instance/

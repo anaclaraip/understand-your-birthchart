@@ -81,6 +81,7 @@ def content():
         "pairs": _load("pairs.json"),
         "glossary": _load("glossary.json"),
         "element_notes": _load("elements.json"),
+        "degrees": _load("degrees.json"),
         "placements": placements,
     }
 
@@ -193,6 +194,11 @@ def sign_text_for(point_id, sign):
     return sign_entry[fallback_field[point_id]], None
 
 
+def degree_section(point):
+    from .degree_readings import degree_section as build
+    return build(point)
+
+
 def point_reading(index, point):
     library = content()
     point_content = library["points"][point["id"]]
@@ -295,6 +301,10 @@ def point_reading(index, point):
             "quiet, sometimes all-or-nothing."
         )
 
+    if "degrees" in point:
+        from .degree_readings import degree_summary
+        combined.append(degree_summary(point))
+
     # --- E. everyday life and reflection --------------------------------------
     everyday_paragraphs = []
     if everyday:
@@ -331,6 +341,7 @@ def point_reading(index, point):
             section("represents", f"What {name} represents", *represents),
             section("sign", f"{name} in {sign}", *sign_paragraphs),
             section("house", house_label, *house_paragraphs),
+            *([degree_section(point)] if "degrees" in point else []),
             section("combined", "Putting it together", *combined),
             section("everyday", "In everyday life", *everyday_paragraphs),
         ],

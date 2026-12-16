@@ -52,10 +52,10 @@ export function renderNumbers(container, chart) {
     ["Body", "Position", "Longitude", "House", "Speed °/day", "Motion", "Dignity"],
     chart.bodies.map(b => [
       `${b.glyph} ${b.name}`,
-      b.formatted + (b.sign_uncertain ? ` (day range ${b.day_range.join(" → ")})` : ""),
-      `${b.longitude}°`,
+      b.formatted_precise + (b.sign_uncertain ? ` (day range ${b.day_range.join(" → ")})` : ""),
+      `${b.longitude.toFixed(4)}°`,
       b.house ?? "—",
-      b.speed,
+      b.speed.toFixed(4),
       b.retrograde ? "retrograde" : "direct",
       b.dignities.join(", ") || "—",
     ]),
@@ -65,8 +65,8 @@ export function renderNumbers(container, chart) {
     container.append(heading("Angles and house cusps"), table(
       ["Point", "Position", "Longitude"],
       [
-        ...chart.angles.map(a => [a.name, a.formatted, `${a.longitude}°`]),
-        ...chart.houses.map(h => [`House ${h.number}`, h.formatted, `${h.longitude}°`]),
+        ...chart.angles.map(a => [a.name, a.formatted_precise, `${a.longitude.toFixed(4)}°`]),
+        ...chart.houses.map(h => [`House ${h.number}`, h.formatted_precise, `${h.longitude.toFixed(4)}°`]),
       ],
     ));
   }
@@ -75,7 +75,7 @@ export function renderNumbers(container, chart) {
     ["Pair", "Aspect", "Exact", "Actual", "Orb", "Allowed", "Phase", "Certainty"],
     chart.aspects.map(a => [
       `${a.from} – ${a.to}`, `${a.glyph} ${a.aspect}`, `${a.exact_angle}°`, `${a.actual_angle}°`,
-      `${a.orb}°`, `${a.allowed_orb}°`, a.phase ?? "—", a.certainty,
+      `${a.orb_formatted} (${a.orb}°)`, `${a.allowed_orb}°`, a.phase ?? "—", a.certainty,
     ]),
   ));
 }

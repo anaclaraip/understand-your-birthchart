@@ -1,0 +1,172 @@
+{
+  "romantic": {
+    "label": "Romantic relationship",
+    "short": "romantic",
+    "noun": "relationship",
+    "intro": "Read as a romantic relationship: the focus is attraction, emotional closeness, affection, communication, intimacy, commitment, and how the two of you handle friction over time.",
+    "categories": ["overall", "emotional", "attraction", "affection", "communication", "stability", "intellectual", "growth", "challenges", "understanding"],
+    "emphasis": ["emotional", "attraction", "affection", "stability"],
+    "lens": {
+      "sun": "who they are at heart and what they want a partner to see in them",
+      "moon": "their emotional needs, moods and what makes them feel safe with a partner",
+      "mercury": "how they talk, listen and work things out as a couple",
+      "venus": "how they show love, what they find attractive and what feels romantic to them",
+      "mars": "their desire, physical energy and how they pursue or fight",
+      "jupiter": "their generosity, optimism and the hopes they bring to love",
+      "saturn": "their seriousness, sense of commitment and fears around closeness",
+      "uranus": "their need for freedom and surprise inside a relationship",
+      "neptune": "their romantic ideals, longing and capacity for devotion",
+      "pluto": "their intensity, depth of attachment and need for emotional honesty",
+      "chiron": "an old sensitivity they bring to love",
+      "north_node": "the direction they're growing towards in life",
+      "south_node": "familiar patterns and habits they fall back on",
+      "ascendant": "how they come across and the first spark between you",
+      "descendant": "the kind of partner they're drawn to",
+      "midheaven": "their ambitions and public life, and how a partner fits into them",
+      "imum_coeli": "their roots, family background and idea of home"
+    },
+    "tone": {
+      "harmony": "In a romantic relationship this tends to feel easy: a natural fit that can make the bond feel comfortable and affectionate. Easy contacts still need tending, or they can be taken for granted.",
+      "tension": "In a romantic relationship this can be where sparks fly, in both senses: chemistry and friction often come from the same contact. Couples usually do best with it when they name the pattern rather than blame each other for it.",
+      "blend": "In a romantic relationship this is a strong point of fusion: partners often feel it as a recognisable 'us' theme, for better and for worse.",
+      "polarity": "In a romantic relationship this often works as attraction across a difference: each brings what the other lacks, and the task is to balance rather than to pull."
+    },
+    "overlay": "In a romantic relationship, this is where {giver} is likely to be felt most in {receiver}'s life."
+  },
+  "friendship": {
+    "label": "Friendship",
+    "short": "friendship",
+    "noun": "friendship",
+    "intro": "Read as a friendship: the focus is emotional understanding, shared interests, communication, trust, how you are together socially, and how you support each other.",
+    "categories": ["overall", "understanding", "communication", "intellectual", "emotional", "affection", "growth", "stability", "challenges"],
+    "emphasis": ["understanding", "communication", "intellectual", "emotional"],
+    "lens": {
+      "sun": "who they are at heart and what they want friends to recognise in them",
+      "moon": "their emotional needs and what makes them feel understood by a friend",
+      "mercury": "how they chat, joke, share ideas and listen",
+      "venus": "what they enjoy, their taste, and how they show warmth and loyalty",
+      "mars": "their energy, drive and competitive streak",
+      "jupiter": "their humour, generosity and appetite for adventure",
+      "saturn": "their reliability, caution and sense of duty to friends",
+      "uranus": "their independence, quirks and need for space",
+      "neptune": "their idealism, imagination and empathy",
+      "pluto": "their intensity, loyalty and need for trust",
+      "chiron": "an old sensitivity they bring to friendships",
+      "north_node": "the direction they're growing towards in life",
+      "south_node": "familiar patterns and habits they fall back on",
+      "ascendant": "how they come across and the first impression between you",
+      "descendant": "the kind of people they're drawn to as companions",
+      "midheaven": "their ambitions and how they want to be seen",
+      "imum_coeli": "their roots, background and need for a private space"
+    },
+    "tone": {
+      "harmony": "In a friendship this tends to make time together easy: shared tastes or rhythms that let you relax around each other.",
+      "tension": "In a friendship this can be a point of friction, like different paces, opinions or needs, and also the place where you challenge and sharpen each other.",
+      "blend": "In a friendship this is a strong shared theme: something you recognise in each other almost immediately.",
+      "polarity": "In a friendship this often works as complementary strengths: you see what the other misses, as long as neither tries to win."
+    },
+    "overlay": "In a friendship, this is the part of {receiver}'s life that {giver} tends to bring energy to."
+  },
+  "family": {
+    "label": "Family relationship",
+    "short": "family",
+    "noun": "family relationship",
+    "intro": "Read as a family relationship: the focus is emotional dynamics, understanding, differences in temperament, boundaries, support, and patterns that repeat between you.",
+    "categories": ["overall", "emotional", "understanding", "communication", "affection", "stability", "growth", "challenges"],
+    "emphasis": ["emotional", "understanding", "stability", "challenges"],
+    "lens": {
+      "sun": "who they are at heart and the recognition they want from family",
+      "moon": "their emotional needs, moods and sense of belonging",
+      "mercury": "how they talk, listen and explain themselves at home",
+      "venus": "how they show care and affection, and what they value",
+      "mars": "their temper, drive and the way they assert themselves",
+      "jupiter": "their encouragement, generosity and beliefs",
+      "saturn": "their sense of responsibility, rules and boundaries",
+      "uranus": "their need for independence and to do things their own way",
+      "neptune": "their sensitivity, ideals and the way they blur or soften boundaries",
+      "pluto": "their intensity, protectiveness and deep family patterns",
+      "chiron": "an old hurt or sensitivity, sometimes shared in the family",
+      "north_node": "the direction they're growing towards in life",
+      "south_node": "inherited habits and familiar patterns",
+      "ascendant": "their temperament as others in the family see it",
+      "descendant": "the people they gravitate towards and what they need from others",
+      "midheaven": "their ambitions and the path they're making for themselves",
+      "imum_coeli": "their experience of home and family roots"
+    },
+    "tone": {
+      "harmony": "In a family relationship this tends to be an area of natural understanding, where support flows without much effort.",
+      "tension": "In a family relationship this often shows up as a recurring pattern: the same disagreement or misunderstanding coming back in different forms. Recognising it as a difference in temperament, not a fault, often helps.",
+      "blend": "In a family relationship this is a shared trait, something you may recognise in each other, sometimes to the point of mirroring.",
+      "polarity": "In a family relationship this often works as two sides of one question, where each person carries one end. Healthy boundaries let both ends exist."
+    },
+    "overlay": "In a family relationship, this is the part of {receiver}'s life that {giver} tends to affect most."
+  },
+  "professional": {
+    "label": "Professional relationship / colleagues",
+    "short": "professional",
+    "noun": "working relationship",
+    "intro": "Read as a professional relationship: the focus is communication, collaboration, leadership, working styles, ambition, how you resolve conflict, and the strengths you bring each other.",
+    "categories": ["overall", "communication", "collaboration", "intellectual", "stability", "growth", "challenges", "understanding"],
+    "emphasis": ["communication", "collaboration", "stability", "growth"],
+    "lens": {
+      "sun": "their sense of purpose and how they want their work to be recognised",
+      "moon": "what they need to feel secure and comfortable at work",
+      "mercury": "how they communicate, plan and process information",
+      "venus": "their diplomacy, taste and what they value in a collaboration",
+      "mars": "their drive, initiative and the way they handle conflict",
+      "jupiter": "their vision, optimism and appetite for growth",
+      "saturn": "their discipline, standards and sense of responsibility",
+      "uranus": "their innovation and need for autonomy",
+      "neptune": "their imagination and intuition, and where things can get vague",
+      "pluto": "their power, strategy and drive to transform things",
+      "chiron": "a sensitive spot that can also become a teaching skill",
+      "north_node": "the direction they're growing towards in their life and career",
+      "south_node": "skills they already have and habits they default to",
+      "ascendant": "their working style and how they present themselves",
+      "descendant": "the kind of collaborators they work best with",
+      "midheaven": "their career goals and public role",
+      "imum_coeli": "their private life and what they need outside work"
+    },
+    "tone": {
+      "harmony": "In a working relationship this tends to make collaboration smooth: you understand each other's way of working with little explanation.",
+      "tension": "In a working relationship this can be a point of friction around methods, pace or priorities. Handled openly, it often produces better work than easy agreement would.",
+      "blend": "In a working relationship this is a shared strength or focus, which can be powerful when you point it at the same goal.",
+      "polarity": "In a working relationship this often works as complementary skills: one covers what the other doesn't, as long as roles are clear."
+    },
+    "overlay": "In a working relationship, this is the area of {receiver}'s life that {giver} tends to bring into focus."
+  },
+  "general": {
+    "label": "Other / general connection",
+    "short": "general",
+    "noun": "connection",
+    "intro": "Read as a general connection between two people, without assuming romance or family: the focus is how the two of you interact, understand each other and differ.",
+    "categories": ["overall", "understanding", "emotional", "communication", "intellectual", "affection", "stability", "growth", "challenges"],
+    "emphasis": ["understanding", "communication", "emotional"],
+    "lens": {
+      "sun": "who they are at heart and what they want to be recognised for",
+      "moon": "their emotional needs and what makes them feel at ease",
+      "mercury": "how they think, talk and listen",
+      "venus": "what they value and enjoy, and how they show warmth",
+      "mars": "their drive and the way they assert themselves",
+      "jupiter": "their generosity, optimism and beliefs",
+      "saturn": "their sense of responsibility, caution and boundaries",
+      "uranus": "their independence and need for change",
+      "neptune": "their ideals, imagination and sensitivity",
+      "pluto": "their intensity and need for depth and honesty",
+      "chiron": "an old sensitivity they carry",
+      "north_node": "the direction they're growing towards in life",
+      "south_node": "familiar patterns and habits",
+      "ascendant": "how they come across",
+      "descendant": "the kind of people they're drawn to",
+      "midheaven": "their goals and public life",
+      "imum_coeli": "their roots and private life"
+    },
+    "tone": {
+      "harmony": "Between two people in general, this tends to be an easy point of contact.",
+      "tension": "Between two people in general, this tends to be a point of friction that also asks both of you to adjust.",
+      "blend": "Between two people in general, this is a strong shared theme.",
+      "polarity": "Between two people in general, this tends to work as a contrast that each of you can learn from."
+    },
+    "overlay": "This is the part of {receiver}'s life that {giver} tends to touch."
+  }
+}

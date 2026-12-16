@@ -120,8 +120,8 @@ def test_every_point_on_the_wheel_opens_its_own_reading(page):
         assert point["sign"] in expected
         subtitle = page.inner_text("#panel .reading-subtitle")
         assert point["formatted"] in subtitle
-        # five steps, A–E
-        assert page.locator("#panel .step").count() == 5
+        # six steps: represents, sign, house, exact degree, combined, everyday
+        assert page.locator("#panel .step").count() == 6
 
 
 def test_wheel_positions_match_calculated_longitudes(page):
@@ -269,7 +269,7 @@ def test_form_validation_messages(page):
     page.fill("#time", "14:30")
     page.fill("#place", "Somewhere")
     page.click("#reveal")
-    assert "choose your birthplace" in page.inner_text("#form-error")
+    assert "choose the birthplace" in page.inner_text("#form-error")
 
 
 @pytest.mark.parametrize("width,height", [(390, 844), (768, 1024), (1280, 800)])
@@ -286,3 +286,107 @@ def test_layout_fits_screen_sizes(browser, server, width, height):
     page.click("#dock .chip[data-id='moon']")
     assert page.locator("#panel .reading-title").is_visible()
     context.close()
+
+
+# ---- The expanded journey: synastry, degrees, transits, library -------------
+
+def fill_person(page, prefix, name, date, time, city):
+    page.fill(f"#{prefix}name", name)
+    page.fill(f"#{prefix}date", date)
+    page.fill(f"#{prefix}time", time)
+    page.click(f"#{prefix}place")
+    page.keyboard.type(city)
+    page.wait_for_selector(f"#{prefix}place-list li")
+    page.keyboard.press("Enter")
+    page.wait_for_selector(f"#{prefix}place-confirm:not([hidden])")
+
+
+def two_people_in_synastry(page):
+    fill_person(page, "", "Me", "1987-03-03", "08:15", "Recife")
+    page.click("#reveal")
+    page.wait_for_selector("#wheel .planet")
+    page.click("#site-nav a[data-route='synastry']")
+    page.wait_for_selector("#syn-a")
+    me = page.eval_on_selector("#syn-a", "s => [...s.options].find(o => o.text.includes('Me')).value")
+    page.select_option("#syn-a", me)
+    page.select_option("#syn-b", "__add__")
+    page.wait_for_selector("#person-dialog[open]")
+    fill_person(page, "pd-", "Alex", "1990-08-17", "22:40", "Berlin")
+    page.click("#pd-reveal")
+    page.wait_for_selector("#person-dialog", state="hidden")
+
+
+def test_synastry_journey_and_type_switch_keeps_calculation(page):
+    requests = []
+    page.on("request", lambda r: requests.append(r.url))
+    two_people_in_synastry(page)
+    page.click("#syn-types label:has(input[value='romantic'])")
+    page.click("#syn-go")
+    page.wait_for_selector("#syn-wheel .aspect--inter")
+    assert page.locator("#syn-wheel .planet--inner").count() > 0
+    assert page.locator("#syn-wheel .planet--outer").count() > 0
+
+    first = page.eval_on_selector("#syn-wheel .aspect--inter", "n => n.dataset.id")
+    page.dispatch_event(f"#syn-wheel .aspect--inter[data-id='{first}']", "click")
+    text = page.inner_text("#syn-panel")
+    for name in ("Me", "Alex"):
+        assert name in text
+    assert "orb" in text.lower()
+    title_before = page.inner_text("#syn-panel .reading-title")
+
+    state = "window.__natal.views.synastry.state().result"
+    before = page.evaluate(f"JSON.stringify({state}.synastry)")
+    page.click("#syn-types label:has(input[value='professional'])")
+    page.wait_for_function(f"() => {state}.readings.relationship_type === 'professional'")
+    assert page.evaluate(f"JSON.stringify({state}.synastry)") == before
+    # the same contact stays open after the switch
+    assert page.inner_text("#syn-panel .reading-title") == title_before
+
+    # birth data never goes into a URL (hash or query)
+    assert "1987" not in page.url and "1990" not in page.url
+    assert not [u for u in requests if "1987-03-03" in u or "1990-08-17" in u]
+
+
+def test_guest_data_is_not_persisted(page):
+    fill_person(page, "", "Me", "1987-03-03", "08:15", "Recife")
+    page.click("#reveal")
+    page.wait_for_selector("#wheel .planet")
+    stored = page.evaluate("JSON.stringify([Object.entries(localStorage), Object.entries(sessionStorage)])")
+    assert "1987" not in stored
+    assert page.context.cookies() == []
+
+
+def test_degrees_and_transits_views(page):
+    fill_person(page, "", "Me", "1987-03-03", "08:15", "Recife")
+    page.click("#reveal")
+    page.wait_for_selector("#wheel .planet")
+
+    page.click("#site-nav a[data-route='degrees']")
+    page.wait_for_selector("#dg-table .degree-row")
+    assert "°" in page.inner_text("#dg-table")
+
+    page.click("#site-nav a[data-route='transits']")
+    page.click("#tr-go")
+    page.wait_for_selector("#tr-wheel .planet--outer")
+    # planet bodies use per-wheel gradients; a duplicate id would leave them unfilled
+    fills = page.eval_on_selector_all("#tr-wheel .planet--outer circle[fill^='url']",
+                                      "ns => ns.map(n => n.getAttribute('fill'))")
+    assert fills and all(f.startswith("url(#tr-wheel") for f in fills), fills[:3]
+    page.wait_for_selector("#tl-body .timeline-row", timeout=20000)
+    page.click("#tl-body .timeline-row >> nth=0")
+    assert "exact" in page.inner_text("#tr-panel").lower()
+
+
+def test_account_library_saves_charts(page):
+    fill_person(page, "", "Me", "1987-03-03", "08:15", "Recife")
+    page.click("#reveal")
+    page.wait_for_selector("#wheel .planet")
+    page.click("#site-nav a[data-route='library']")
+    page.fill("#acc-register-user", "e2e-user")
+    page.fill("#acc-register-pass", "a long password")
+    page.click("#acc-register-pass >> xpath=ancestor::form >> button[type=submit]")
+    page.wait_for_selector("text=Signed in as e2e-user")
+    page.click(".lib-row >> text=Save to account")
+    page.wait_for_selector(".lib-row:has-text('Account')")
+    cookies = {c["name"]: c for c in page.context.cookies()}
+    assert any(c["httpOnly"] for c in cookies.values())

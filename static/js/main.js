@@ -4,22 +4,31 @@
  *   wheel.js     chart JSON           → interactive SVG
  *   panel.js     readings             → explanations
  *   numbers.js   chart JSON           → raw tables
+ *   people.js    who the app knows about (session / device / account)
+ *   views/*.js   synastry, degrees, transits, relationship transits, library
  *
- * State is deliberately tiny: the chart, what's selected, and a history
- * stack so "Back" works the way people expect.
+ * Navigation uses the URL hash (#/synastry…) so Back works, but no birth
+ * data ever goes into a URL.
  */
 
-import { initForm } from "./form.js";
+import { calculateChart } from "./api.js";
+import { createBirthForm } from "./form.js";
 import { initGlossaryTips, plain, setGlossary } from "./glossary.js";
 import { renderNumbers } from "./numbers.js";
-import { createPanel } from "./panel.js";
+import { createPanel, node } from "./panel.js";
+import * as people from "./people.js";
 import { startStarfield } from "./starfield.js";
+import { createDegreesView } from "./views/degrees.js";
+import { createLibraryView } from "./views/library.js";
+import { createRelationshipTransitsView } from "./views/reltransits.js";
+import { createSynastryView } from "./views/synastry.js";
+import { createTransitsView } from "./views/transits.js";
 import { createWheel } from "./wheel.js";
 
 const $ = id => document.getElementById(id);
 const narrow = window.matchMedia("(max-width: 960px)");
 
-const state = { chart: null, selected: null, history: [] };
+const state = { chart: null, personKey: null, selected: null, history: [] };
 
 const sky = startStarfield($("sky"));
 initGlossaryTips();
@@ -78,7 +87,6 @@ function select(id) {
   if (state.history[state.history.length - 1] !== reading.id) state.history.push(reading.id);
 
   wheel.highlight({ selected: reading.id, ...relatedFor(reading) });
-  // Pairs light both planets; signs and houses light their own segment.
   panel.showReading(reading, { canGoBack: state.history.length > 1 });
   updateDock(reading);
   showTip(null);
@@ -107,9 +115,9 @@ function buildDock(chart) {
     button.setAttribute("aria-pressed", "false");
     const glyph = document.createElement("span");
     glyph.className = "chip-glyph";
-    glyph.textContent = point.glyph + "\uFE0E";
+    glyph.textContent = point.glyph + "︎";
     button.append(glyph, point.name);
-    button.title = `${point.name} in ${point.sign}`;
+    button.title = `${point.name}: ${point.formatted}`;
     button.addEventListener("click", () => select(point.id));
     dock.append(button);
   }
@@ -160,37 +168,45 @@ function renderNotes(chart) {
   }));
 }
 
-/* ---------------- switching between the form and the universe ---------------- */
+/* ---------------- the natal chart view ---------------- */
 
-function enterUniverse(chart) {
+function enterUniverse(chart, personKey, { animate = true } = {}) {
   state.chart = chart;
+  state.personKey = personKey;
   state.history = [];
+  ctx.currentChart = chart;
+  ctx.currentPerson = personKey;
   setGlossary(chart.glossary);
   panel.setChart(chart);
 
   const title = $("chart-title");
   const strong = document.createElement("strong");
-  strong.textContent = chart.input.place || "Your chart";
-  title.replaceChildren(strong,
-    chart.input.time_known ? `${chart.computation.local} · ${chart.computation.utc_offset}` : `${chart.input.date} · birth time unknown`);
+  strong.textContent = chart.input.name || chart.input.place || "Your chart";
+  const where = chart.input.name && chart.input.place ? `${chart.input.place} · ` : "";
+  title.replaceChildren(strong, where + (chart.input.time_known
+    ? `${chart.computation.local} · ${chart.computation.utc_offset}`
+    : `${chart.input.date} · birth time unknown`));
 
   renderNotes(chart);
   renderNumbers($("numbers-body"), chart);
   buildDock(chart);
+  updateSaveButton();
 
-  document.body.classList.add("is-leaving");
-  sky.warp();
-  const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 650;
-  setTimeout(() => {
+  const reveal = () => {
     $("intro").hidden = true;
     $("universe").hidden = false;
     document.body.classList.remove("is-leaving");
     document.body.dataset.view = "universe";
     window.scrollTo(0, 0);
-    wheel.draw(chart, { animate: true });
+    wheel.draw(chart, { animate });
     showOverview();
     $("panel").focus({ preventScroll: true });
-  }, delay);
+  };
+  if (!animate) return reveal();
+  document.body.classList.add("is-leaving");
+  sky.warp();
+  const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 650;
+  setTimeout(reveal, delay);
 }
 
 function leaveUniverse() {
@@ -203,12 +219,188 @@ function leaveUniverse() {
 
 $("new-chart").addEventListener("click", leaveUniverse);
 $("open-numbers").addEventListener("click", () => $("numbers").showModal());
+$("to-degrees").addEventListener("click", () => navigate("degrees"));
+$("to-transits").addEventListener("click", () => openTransits(state.personKey));
+$("save-chart").addEventListener("click", openSaveDialog);
 
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && state.selected && !$("numbers").open) showOverview();
+  if (event.key === "Escape" && state.selected && !document.querySelector("dialog[open]") && currentRoute() === "chart") showOverview();
 });
 
-initForm({ onChart: enterUniverse });
+createBirthForm($("birth-form"), {
+  submitLabel: "Reveal the sky",
+  busyLabel: "Calculating the sky…",
+  nameLabel: "Name or nickname <span class=\"hint\">optional, used to tell charts apart</span>",
+  namePlaceholder: "e.g. Me",
+  onSubmit: async payload => {
+    const chart = await calculateChart(payload);
+    // The person is kept in this page's memory only (a guest's session).
+    const named = { ...payload, name: payload.name || "Me" };
+    const key = people.findSame(named)?.key || people.addSession(named);
+    enterUniverse(chart, key);
+  },
+});
+
+/* Open any known person's natal chart, from the library or another view. */
+async function openChart(key) {
+  const person = people.get(key);
+  if (!person) return;
+  const { key: _k, source: _s, id: _i, ...birth } = person;
+  const chart = await calculateChart(birth);
+  navigate("chart");
+  enterUniverse(chart, key, { animate: false });
+}
+
+/* ---------------- saving, always by choice ---------------- */
+
+function updateSaveButton() {
+  const person = people.get(state.personKey);
+  $("save-chart").textContent = person && person.source !== "session" ? "Saved ✓" : "Save…";
+}
+
+function openSaveDialog() {
+  const person = people.get(state.personKey);
+  const body = $("save-body");
+  body.replaceChildren();
+  if (!person) return;
+  if (person.source !== "session") {
+    body.append(node("p", null, `${person.name} is already saved ${person.source === "account" ? "in your account" : "on this device"}.`));
+    $("save-dialog").showModal();
+    return;
+  }
+  body.append(node("p", "note", "Right now this chart lives only in this page's memory. Choose where to keep it, or close this to keep it temporary."));
+  const nameField = node("div", "field");
+  const label = node("label", null, "Name or nickname");
+  label.htmlFor = "save-name";
+  const input = document.createElement("input");
+  input.type = "text";
+  input.id = "save-name";
+  input.maxLength = 60;
+  input.value = person.name || "Me";
+  nameField.append(label, input);
+  const mine = node("label", "toggle");
+  const mineBox = document.createElement("input");
+  mineBox.type = "checkbox";
+  mineBox.id = "save-is-self";
+  mineBox.checked = true;
+  mine.append(mineBox, node("span", null, "This is my own chart"));
+  const error = node("p", "form-error");
+  error.setAttribute("role", "alert");
+  const choices = node("div", "save-choices");
+
+  const toDevice = node("button", "link-button", "Save on this device");
+  toDevice.type = "button";
+  toDevice.addEventListener("click", async () => {
+    await people.update(person.key, { name: input.value.trim() || "Unnamed", is_self: mineBox.checked });
+    state.personKey = people.saveToDevice(person.key);
+    ctx.currentPerson = state.personKey;
+    await people.remove(person.key);
+    finish("Saved on this device. It stays in this browser until you delete it or clear browser data.");
+  });
+  const toAccount = node("button", "button button--primary", "Save to my account");
+  toAccount.type = "button";
+  toAccount.addEventListener("click", async () => {
+    if (!people.user()) {
+      error.textContent = "You're not signed in. Sign in or create an account under My Saved Charts first.";
+      return;
+    }
+    try {
+      await people.update(person.key, { name: input.value.trim() || "Unnamed" });
+      state.personKey = await people.saveToAccount(person.key, { is_self: mineBox.checked });
+      ctx.currentPerson = state.personKey;
+      await people.remove(person.key);
+      finish("Saved to your account.");
+    } catch (failure) {
+      error.textContent = failure.message;
+    }
+  });
+  choices.append(toDevice, toAccount);
+  body.append(nameField, mine, choices, error);
+  if (!people.user()) {
+    const link = node("a", null, "Sign in or create an account");
+    link.href = "#/library";
+    link.addEventListener("click", () => $("save-dialog").close());
+    body.append(node("p", "note", ""), link);
+  }
+  $("save-dialog").showModal();
+
+  function finish(message) {
+    body.replaceChildren(node("p", null, message));
+    updateSaveButton();
+  }
+}
+for (const dialog of document.querySelectorAll("dialog")) {
+  dialog.querySelector(".dialog-close")?.addEventListener("click", () => dialog.close());
+}
+
+/* ---------------- routing between the features ---------------- */
+
+const ctx = {
+  pair: null,              // { a, b, type }: the last two people compared
+  currentChart: null,
+  currentPerson: null,
+  navigate,
+  openChart,
+  openTransits,
+  openSynastry,
+};
+
+const views = {
+  synastry: createSynastryView($("view-synastry"), ctx),
+  degrees: createDegreesView($("view-degrees"), ctx),
+  transits: createTransitsView($("view-transits"), ctx),
+  "relationship-transits": createRelationshipTransitsView($("view-relationship-transits"), ctx),
+  library: createLibraryView($("view-library"), ctx),
+};
+
+function currentRoute() {
+  const route = location.hash.replace(/^#\/?/, "");
+  return views[route] ? route : "chart";
+}
+
+function navigate(route) {
+  if (location.hash !== `#/${route}`) location.hash = `#/${route}`;
+  else showRoute();
+}
+
+function showRoute() {
+  const route = currentRoute();
+  document.body.dataset.route = route;
+  for (const [name] of Object.entries(views)) $(`view-${name}`).hidden = name !== route;
+  const onChart = route === "chart";
+  $("intro").hidden = !onChart || Boolean(state.chart && document.body.dataset.view === "universe");
+  $("universe").hidden = !onChart || !state.chart || document.body.dataset.view !== "universe";
+  if (onChart && !state.chart) $("intro").hidden = false;
+  document.querySelectorAll("#site-nav [data-route]").forEach(link => {
+    if (link.dataset.route === route) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+  views[route]?.show();
+  window.scrollTo(0, 0);
+}
+
+function openTransits(key) {
+  navigate("transits");
+  if (key) views.transits.openFor(key);
+}
+
+function openSynastry({ a, b, type, run = false }) {
+  ctx.pair = { a, b, type: type || ctx.pair?.type || "general" };
+  navigate("synastry");
+  if (run) views.synastry.openComparison(ctx.pair);
+  else views.synastry.setPair(ctx.pair);
+}
+
+window.addEventListener("hashchange", showRoute);
+
+function renderUser() {
+  const user = people.user();
+  $("site-user").textContent = user ? `Signed in: ${user.username}` : "Guest";
+  updateSaveButton();
+}
+people.subscribe(renderUser);
+people.refreshAccount();
+showRoute();
 
 // Small hook for automated browser tests.
-window.__natal = { state, select, showOverview };
+window.__natal = { state, select, showOverview, ctx, views, people };

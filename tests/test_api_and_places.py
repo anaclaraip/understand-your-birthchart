@@ -90,6 +90,16 @@ def test_timezone_endpoint_reports_historical_offset_and_gaps(client):
     assert gap["time_status"] == "nonexistent"
 
 
+def test_timezone_endpoint_accepts_birth_data_in_a_post_body(client):
+    # The page uses POST so birth dates and times stay out of URLs and logs.
+    data = client.post("/api/timezone", json={"latitude": -23.55, "longitude": -46.63,
+                                              "date": "1995-12-01", "time": "12:00", "fold": "0"}).get_json()
+    assert data["timezone"] == "America/Sao_Paulo" and data["utc_offset"] == "UTC−2"
+    assert client.post("/api/timezone", json={"latitude": 1, "longitude": 1, "date": "2000-01-01",
+                                              "time": 1200}).status_code == 400
+    assert client.post("/api/timezone", data="nope").status_code == 400
+
+
 # --------------------------------------------------------------------------
 # /api/places and places.py
 # --------------------------------------------------------------------------

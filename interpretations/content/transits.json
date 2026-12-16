@@ -1,0 +1,71 @@
+{
+  "intro": "A [[transit]] compares where the planets are now (or on any date you choose) with where they were when you were born. When a moving planet forms an aspect to a point in your birth chart, astrologers read that part of you as 'activated' for a while. Transits describe themes to reflect on, not events that will happen.",
+  "framing": "Transits are a symbolic way to reflect on a period of time. They can't predict events, and nothing here says what will happen to you or between you and anyone else.",
+  "bodies": {
+    "sun": {"theme": "attention, vitality and focus", "pace": "a few days", "verb": "shines a light on"},
+    "moon": {"theme": "mood and emotional tone", "pace": "a few hours", "verb": "colours the mood of"},
+    "mercury": {"theme": "thinking, conversations, plans and messages", "pace": "a few days, longer when Mercury turns retrograde", "verb": "gets you thinking and talking about"},
+    "venus": {"theme": "affection, pleasure, values and relationships", "pace": "a few days", "verb": "brings warmth and attention to"},
+    "mars": {"theme": "energy, drive, desire and conflict", "pace": "several days to a few weeks", "verb": "energises, and can heat up,"},
+    "jupiter": {"theme": "growth, opportunity, confidence and generosity", "pace": "several weeks to months, often in several passes", "verb": "expands"},
+    "saturn": {"theme": "responsibility, structure, limits and maturity", "pace": "several months, often in up to three passes", "verb": "tests and structures"},
+    "uranus": {"theme": "change, freedom, surprise and awakening", "pace": "about a year, in several passes", "verb": "shakes up"},
+    "neptune": {"theme": "imagination, ideals, sensitivity and uncertainty", "pace": "one to two years, in several passes", "verb": "softens and blurs"},
+    "pluto": {"theme": "deep change, power and transformation", "pace": "one to two years or more, in several passes", "verb": "transforms"},
+    "chiron": {"theme": "old wounds, sensitivity and healing", "pace": "several months, in several passes", "verb": "touches the sensitive side of"},
+    "north_node": {"theme": "direction and growth", "pace": "several weeks", "verb": "points you towards growth through"}
+  },
+  "aspects": {
+    "Conjunction": "A conjunction is the most direct transit: the moving planet passes over your natal point, merging with it. Its theme becomes very present in that part of your life and personality.",
+    "Opposition": "An opposition faces your natal point from across the sky. It often shows up through other people or outside circumstances, and asks for balance between two sides.",
+    "Square": "A square creates pressure: the moving planet pushes against your natal point. It is often felt as friction, a challenge or a need to act and adjust, which can bring real change.",
+    "Trine": "A trine is a supportive transit: the moving planet flows easily with your natal point. It is often felt as ease or opportunity, and is easy to miss unless you use it.",
+    "Sextile": "A sextile is an opening: a mild, cooperative transit that offers an opportunity if you take a step towards it.",
+    "Quincunx": "A quincunx is an awkward angle that asks for small adjustments, since the two energies don't naturally fit."
+  },
+  "phase": {
+    "applying": "It's [[applying]]: still moving towards exact, so its theme is building.",
+    "separating": "It's [[separating]]: already past exact, so its theme is easing off."
+  },
+  "retrograde": "Transiting {name} is [[retrograde]] right now, which often means a transit is revisited: it may come back over the same degree again.",
+  "slow": "{name} moves slowly, so this transit lasts a long time ({pace}) and is usually more significant than those of the faster planets.",
+  "fast": "{name} moves quickly, so this transit passes in {pace}.",
+  "window_full": "It stays within orb from {start} to {end}, about {days} days in all.",
+  "window_open_start": "It has been within orb since before {start} and stays until {end}.",
+  "window_open_end": "It entered orb on {start} and stays within orb past {end} (beyond the range calculated).",
+  "window_open_both": "It stays within orb for a very long time, beyond the range calculated in either direction.",
+  "reflection": "A question to reflect on: {question}",
+  "questions": {
+    "sun": "Where do you want to put your energy right now?",
+    "moon": "What do you need today to feel settled?",
+    "mercury": "What needs to be said, written or decided?",
+    "venus": "What, or who, do you appreciate right now?",
+    "mars": "Where do you want to act, and where are you reacting?",
+    "jupiter": "What would you like to grow, and what would be too much?",
+    "saturn": "What responsibility or structure would make this part of life stronger?",
+    "uranus": "What change are you ready for, and where do you need more freedom?",
+    "neptune": "What are you hoping for here, and is it clear or still a bit hazy?",
+    "pluto": "What is ready to end or transform so that something truer can grow?",
+    "chiron": "What old sensitivity is asking for care?",
+    "north_node": "Which direction feels like growth rather than habit?"
+  },
+  "houses": "Transiting {name} is in your {ordinal} house, the area of {area}. While it's there, themes of {theme} tend to show up in that part of your life.",
+  "houses_unknown": "Your birth time is unknown, so the houses (areas of life) that transits move through can't be shown.",
+  "relationship": {
+    "intro": "Relationship transits look at the current sky against two charts at once. Each transit is labelled by what it touches: one person's chart, both charts, or a specific contact between the two charts. They suggest themes you might notice or talk about together, nothing more.",
+    "framing": "Transits can't predict whether two people will meet, get together, break up, marry or experience any particular event. Read these as symbolic themes and conversation starters.",
+    "individual": "This transit touches {name}'s chart only. It's a personal theme for {name}, which may be felt in the relationship but doesn't involve the connection between your charts directly.",
+    "synastry_one": "This transit touches {owner}'s {point}, which is part of a contact between your charts ({contact}). So {name_theme} may be felt in the connection itself, through that contact.",
+    "synastry_both": "Transiting {body} touches both ends of a contact between your charts ({contact}): {owner_a}'s {point_a} and {owner_b}'s {point_b}. This is the most direct way a transit can involve a relationship: the same moving planet activates both people's side of a shared contact.",
+    "shared": "Transiting {body} is aspecting a point in both charts at the same time ({point_a} in {name_a}'s, {point_b} in {name_b}'s), though those two points don't form a contact with each other. It's a shared backdrop rather than a link between you.",
+    "themes": {
+      "communication": {"label": "Communication", "bodies": ["mercury"], "points": ["mercury"], "text": "Conversations, misunderstandings and decisions may be in focus."},
+      "emotional": {"label": "Emotional understanding", "bodies": ["moon", "neptune"], "points": ["moon"], "text": "Feelings, emotional needs and sensitivity may be more noticeable."},
+      "development": {"label": "Relationship development", "bodies": ["venus", "jupiter"], "points": ["venus", "descendant", "ascendant"], "text": "Affection, shared enjoyment or the way you relate as a pair may be in focus."},
+      "commitment": {"label": "Commitment and responsibility", "bodies": ["saturn"], "points": ["saturn"], "text": "Questions of reliability, responsibility and long-term plans may come up."},
+      "change": {"label": "Change and adaptation", "bodies": ["uranus", "pluto"], "points": ["uranus"], "text": "Change, a need for space, or a deeper shift in how things work between you may be in the air."},
+      "growth": {"label": "Personal growth", "bodies": ["jupiter", "north_node", "chiron"], "points": ["north_node", "sun"], "text": "Personal growth, learning and healing may be themes, for one or both of you."},
+      "tension": {"label": "Possible tension or reassessment", "bodies": ["mars", "saturn", "pluto"], "aspects": ["Square", "Opposition"], "text": "Some friction or a period of reassessment is possible. Talking about it openly usually helps more than reading it as a sign."}
+    }
+  }
+}

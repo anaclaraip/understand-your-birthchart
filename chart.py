@@ -12,7 +12,10 @@ one arcsecond between 1800 and 2100. Chiron is an asteroid, which Moshier mode
 does not cover, so it is read from the small data file in `ephe/`.
 """
 
-from datetime import datetime, timedelta
+import copy
+import threading
+from datetime import datetime, timedelta, timezone as dt_timezone
+from functools import lru_cache
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -21,14 +24,21 @@ import swisseph as swe
 EPHE_PATH = Path(__file__).resolve().parent / "ephe"
 
 
+_thread_state = threading.local()
+
+
 def use_ephemeris_files():
     """
     Point the Swiss Ephemeris at our data files. The library keeps this
     setting per thread, and a web server answers each request on its own
-    thread, so this is called at the start of every calculation rather than
-    once at import.
+    thread, so it is done once per thread: here, and again right before any
+    body that needs a data file (cached charts skip the full calculation, so
+    the setting can't rely on having been made by an earlier step).
     """
+    if getattr(_thread_state, "ephemeris_ready", False):
+        return
     swe.set_ephe_path(str(EPHE_PATH))
+    _thread_state.ephemeris_ready = True
 
 
 use_ephemeris_files()
@@ -140,30 +150,53 @@ def normalise(degrees):
     return degrees % 360
 
 
+def dms(degrees):
+    """
+    Split a non-negative angle into whole degrees, minutes and seconds.
+
+    Truncated, never rounded: astrologers read 17°59'50" as being in the
+    17th degree, and rounding up could even push 29°59'59.8" into the next
+    sign. Truncating keeps every displayed figure inside the true position.
+    """
+    total_seconds = int(degrees * 3600 + 1e-7)  # the epsilon absorbs float noise like 16.999999999
+    whole, remainder = divmod(total_seconds, 3600)
+    minutes, seconds = divmod(remainder, 60)
+    return whole, minutes, seconds
+
+
+def format_dms(degrees, seconds=False):
+    """5.5 -> "5°30'"; with seconds -> "5°30'00\""."""
+    whole, minutes, secs = dms(abs(degrees))
+    text = f"{whole}°{minutes:02d}'"
+    return text + f'{secs:02d}"' if seconds else text
+
+
 def split_position(longitude):
     """
     Turn an absolute zodiac longitude (0–360) into the parts astrologers use.
 
-    83.95 -> Gemini, 23 degrees, 57 minutes.
+    137.5356 -> Leo, 17 degrees, 32 minutes, 8 seconds.
+
+    The longitude itself is passed through untouched elsewhere; these fields
+    are for display and for techniques that work by whole degrees.
     """
     longitude = normalise(longitude)
     sign_index = int(longitude // 30)          # which 30° slice we are in
-    degrees_in_sign = longitude % 30           # how far into that slice
-    whole_degrees = int(degrees_in_sign)
-    minutes = round((degrees_in_sign - whole_degrees) * 60)
-
-    # Rounding 59.7 minutes up to 60 would print "23°60'", so roll it over.
-    if minutes == 60:
-        minutes = 0
-        whole_degrees += 1
+    degrees_in_sign = longitude - sign_index * 30
+    whole_degrees, minutes, seconds = dms(degrees_in_sign)
+    sign = SIGNS[sign_index]
 
     return {
-        "sign": SIGNS[sign_index],
+        "sign": sign,
         "sign_glyph": SIGN_GLYPHS[sign_index],
         "sign_index": sign_index,
         "degree": whole_degrees,
         "minute": minutes,
-        "formatted": f"{whole_degrees}° {SIGNS[sign_index][:3]} {minutes:02d}'",
+        "second": seconds,
+        # Unrounded position within the sign, 0 ≤ x < 30.
+        "degree_in_sign": degrees_in_sign,
+        "formatted": f"{whole_degrees}°{minutes:02d}' {sign}",
+        "formatted_precise": f"{whole_degrees}°{minutes:02d}'{seconds:02d}\" {sign}",
     }
 
 
@@ -268,6 +301,7 @@ def describe_offset(local_moment):
 def body_longitude(julian_day, body_key, body_id):
     """Longitude and daily speed of one body. Raises swe.Error if unavailable."""
     if body_key in FILE_BODIES:
+        use_ephemeris_files()
         flags = swe.FLG_SWIEPH | swe.FLG_SPEED
     else:
         # FLG_MOSEPH picks the built-in ephemeris (no data files needed).
@@ -300,8 +334,9 @@ def calculate_bodies(julian_day, notes=None):
             "name": name,
             "kind": "node" if "node" in key else "planet",
             "glyph": glyph,
-            "longitude": round(normalise(longitude), 4),
-            "speed": round(daily_speed, 4),
+            # Full precision: never rounded inside the engine.
+            "longitude": normalise(longitude),
+            "speed": daily_speed,
             # Negative speed means the planet appears to move backwards
             # against the stars from where we stand. That is retrograde.
             "retrograde": daily_speed < 0,
@@ -321,7 +356,7 @@ def calculate_bodies(julian_day, notes=None):
         "name": "South Node",
         "kind": "node",
         "glyph": "☋",
-        "longitude": round(south_longitude, 4),
+        "longitude": south_longitude,
         "speed": north["speed"],
         "retrograde": north["retrograde"],
         "element": classify(south_position["sign"], ELEMENTS),
@@ -428,7 +463,7 @@ def calculate_houses(julian_day, latitude, longitude, system_key, notes=None):
         houses.append({
             "id": f"house_{number}",
             "number": number,
-            "longitude": round(normalise(cusp_longitude), 4),
+            "longitude": normalise(cusp_longitude),
             **split_position(cusp_longitude),
         })
 
@@ -445,7 +480,7 @@ def calculate_houses(julian_day, latitude, longitude, system_key, notes=None):
             "name": name,
             "kind": "angle",
             "glyph": ANGLE_GLYPHS[name],
-            "longitude": round(normalise(value), 4),
+            "longitude": normalise(value),
             "element": classify(split_position(value)["sign"], ELEMENTS),
             "modality": classify(split_position(value)["sign"], MODALITIES),
             **split_position(value),
@@ -489,8 +524,26 @@ def _skip_pair(first, second):
     return {first["id"], second["id"]} in ({"north_node", "south_node"}, {"ascendant", "midheaven"})
 
 
-def find_aspect(first, second, include_minor):
-    """Return the aspect between two points, or None. Pure geometry."""
+def natal_orb(aspect_name, base_orb, first, second):
+    """
+    Orb policy for aspects inside one natal chart: the table's orb, widened by
+    2° when the Sun or Moon is involved. By convention they are the loudest
+    bodies in the chart.
+    """
+    if first["id"] in ("sun", "moon") or second["id"] in ("sun", "moon"):
+        return base_orb + 2
+    return base_orb
+
+
+def find_aspect(first, second, include_minor, orb_policy=natal_orb):
+    """
+    Return the aspect between two points, or None. Pure geometry.
+
+    `orb_policy(aspect_name, base_orb, first, second)` decides how wide each
+    aspect may be (a negative orb excludes it);
+    natal charts, synastry and transits each use their own policy, so the
+    geometry is shared while the conventions stay separate and testable.
+    """
     separation = angular_distance(first["longitude"], second["longitude"])
     involves_angle = first.get("kind") == "angle" or second.get("kind") == "angle"
 
@@ -498,12 +551,9 @@ def find_aspect(first, second, include_minor):
         if weight == "minor" and (not include_minor or involves_angle):
             continue
 
-        orb = base_orb
-        # The Sun and Moon are given wider orbs by convention — they are the
-        # loudest bodies in the chart.
-        if first["id"] in ("sun", "moon") or second["id"] in ("sun", "moon"):
-            orb += 2
-
+        orb = orb_policy(name, base_orb, first, second)
+        if orb < 0:
+            continue
         difference = abs(separation - exact_angle)
         if difference <= orb:
             return {
@@ -513,6 +563,9 @@ def find_aspect(first, second, include_minor):
                 "exact_angle": exact_angle,
                 "actual_angle": round(separation, 2),
                 "orb": round(difference, 2),
+                # The unrounded orb, for ranking and for degree-level work.
+                "orb_exact": difference,
+                "orb_formatted": format_dms(difference),
                 "allowed_orb": orb,
             }
     return None
@@ -565,7 +618,35 @@ def calculate_aspects(bodies, angles=None, include_minor=False):
                 "certainty": "certain",
             })
 
-    found.sort(key=lambda item: item["orb"])
+    found.sort(key=lambda item: item["orb_exact"])
+    return found
+
+
+def cross_aspects(points_a, points_b, orb_policy, include_minor=False):
+    """
+    Aspects between two different sets of points: person A's planets against
+    person B's (synastry), or the sky now against a natal chart (transits).
+
+    Unlike `calculate_aspects`, every pair is checked in both directions'
+    sense (A's Sun to B's Moon is a different contact from A's Moon to B's
+    Sun), and mirror points (South Node, Descendant, IC) are left to the
+    caller to include or not.
+    """
+    found = []
+    for first in points_a:
+        for second in points_b:
+            aspect = find_aspect(first, second, include_minor, orb_policy)
+            if aspect is None:
+                continue
+            found.append({
+                "from_id": first["id"],
+                "to_id": second["id"],
+                "from": first["name"],
+                "to": second["name"],
+                **aspect,
+                "strength": round(1 - (aspect["orb_exact"] / aspect["allowed_orb"]), 3),
+            })
+    found.sort(key=lambda item: item["orb_exact"])
     return found
 
 
@@ -685,7 +766,33 @@ def calculate_chart(date, time, timezone, latitude, longitude,
     time_known=False calculates for local noon, leaves out the houses and
     angles (they depend entirely on the exact time), and marks anything that
     could differ across the day as uncertain.
+
+    Results are cached in memory by their inputs, so the same chart used in
+    a natal view, a synastry and a transit view is calculated once. Callers
+    get their own copy, so adding fields to it cannot leak into the cache.
+    Nothing is written to disk.
     """
+    result = _cached_chart(
+        date, time if time_known else None, timezone, float(latitude), float(longitude),
+        house_system, bool(include_minor_aspects), bool(time_known), int(fold),
+    )
+    return copy.deepcopy(result)
+
+
+CHART_CACHE_SIZE = 256
+
+
+@lru_cache(maxsize=CHART_CACHE_SIZE)
+def _cached_chart(*args):
+    return _calculate_chart(*args)
+
+
+def chart_cache_info():
+    return _cached_chart.cache_info()
+
+
+def _calculate_chart(date, time, timezone, latitude, longitude,
+                     house_system, include_minor_aspects, time_known, fold):
     if house_system not in HOUSE_SYSTEMS:
         raise ChartInputError(f"Unknown house system: {house_system}")
 
@@ -778,6 +885,56 @@ def calculate_chart(date, time, timezone, latitude, longitude,
         "balance": summarise_balance(bodies),
         "notes": notes,
     }
+
+
+# --------------------------------------------------------------------------
+# The sky at any moment (for transits)
+# --------------------------------------------------------------------------
+
+def julian_day_utc(moment):
+    """Julian Day for an aware datetime (any zone) or a naive one taken as UTC."""
+    if moment.tzinfo is None:
+        moment = moment.replace(tzinfo=dt_timezone.utc)
+    utc = moment.astimezone(dt_timezone.utc)
+    hours = utc.hour + utc.minute / 60 + (utc.second + utc.microsecond / 1e6) / 3600
+    return swe.julday(utc.year, utc.month, utc.day, hours)
+
+
+def datetime_from_julian_day(julian_day):
+    """The UTC datetime of a Julian Day, to the second."""
+    year, month, day, hours = swe.revjul(julian_day)
+    return datetime(year, month, day, tzinfo=dt_timezone.utc) + timedelta(seconds=round(hours * 3600))
+
+
+def sky_at(moment):
+    """
+    Where every body is at one moment, seen from the Earth's centre. No houses:
+    those belong to a place, and the transit sky is compared with each
+    person's own natal houses instead.
+    """
+    use_ephemeris_files()
+    julian_day = julian_day_utc(moment)
+    notes = []
+    bodies = calculate_bodies(julian_day, notes)
+    return {
+        "utc": datetime_from_julian_day(julian_day).strftime("%Y-%m-%d %H:%M UTC"),
+        "julian_day": julian_day,
+        "bodies": bodies,
+        "aspects": calculate_aspects(bodies),
+        "notes": notes,
+    }
+
+
+def positions_at(julian_day, body_keys):
+    """
+    Longitude and speed for a few bodies only. Used in tight loops (transit
+    timelines step through hundreds of days), so it skips everything else.
+    """
+    result = {}
+    for key, _name, body_id, _glyph in BODIES:
+        if key in body_keys:
+            result[key] = body_longitude(julian_day, key, body_id)
+    return result
 
 
 # Running `python chart.py` directly prints a sample chart, so you can test

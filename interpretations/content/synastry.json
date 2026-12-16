@@ -1,0 +1,171 @@
+{
+  "intro": "[[synastry]] compares two birth charts. Each chart is calculated on its own, from its own date, time and place. Then every planet and point of one person is compared with every planet and point of the other. Where they form an [[aspect]], that part of one person tends to activate that part of the other. It describes dynamics and tendencies between two people. It can't tell you whether a relationship will work: that depends on the people, their choices and their circumstances.",
+  "tone_of": {
+    "Conjunction": "blend", "Opposition": "polarity", "Trine": "harmony", "Sextile": "harmony",
+    "Square": "tension", "Quincunx": "tension", "Semisextile": "harmony",
+    "Semisquare": "tension", "Sesquiquadrate": "tension"
+  },
+  "aspects": {
+    "Conjunction": {
+      "meaning": "A conjunction between two charts means one person's point sits on top of the other's. It's the most direct contact there is: the two energies merge, and each person tends to feel the other's planet as if it were acting on their own.",
+      "constructive": "{a} and {b} amplify each other. This can become one of the most recognisable shared themes between you, a point where you feel instantly understood.",
+      "challenges": "Because {a} and {b} merge so closely, it can be hard to tell whose feeling or need is whose, and the theme can become too much when you're both caught in it."
+    },
+    "Opposition": {
+      "meaning": "An opposition between two charts puts one person's point directly across the circle from the other's. It works like a mirror or a seesaw: each person shows the other something they hold less of, which is why oppositions often feel magnetic.",
+      "constructive": "{a} and {b} complement each other. Each person can bring out the other's missing half, which gives a strong sense of attraction or fascination.",
+      "challenges": "{a} and {b} can pull in opposite directions, and each person may feel the other is 'too much' of exactly what they are not. Balance, not victory, is the work here."
+    },
+    "Trine": {
+      "meaning": "A trine between two charts links points in the same element, about 120° apart. The two energies understand each other without effort, so this is one of the easiest contacts between two people.",
+      "constructive": "{a} and {b} support each other naturally. This is an area where you can rely on mutual understanding without much explaining.",
+      "challenges": "Because it's easy, {a} and {b} can drift into comfort and stop making an effort. Trines rarely cause problems; they can just be taken for granted."
+    },
+    "Sextile": {
+      "meaning": "A sextile between two charts links points about 60° apart, in compatible elements. It's a friendly, cooperative contact: an opportunity that becomes real when you both act on it.",
+      "constructive": "{a} and {b} encourage each other. Good ideas, plans or shared activities often grow from this contact when you put energy into them.",
+      "challenges": "The potential between {a} and {b} stays potential unless someone takes the first step. It's helpful, not automatic."
+    },
+    "Square": {
+      "meaning": "A square between two charts links points about 90° apart, in signs that work in different ways. It creates friction: each person's planet pushes the other's to act. Squares are a common source both of chemistry and of argument.",
+      "constructive": "{a} and {b} spur each other on. Handled with awareness, this friction keeps things alive and pushes both of you to grow.",
+      "challenges": "{a} and {b} rub against each other: what feels natural to one person can feel like pressure or criticism to the other. The same disagreement can come back until both understand the difference."
+    },
+    "Quincunx": {
+      "meaning": "A quincunx (150°) links points in signs that have nothing in common. It doesn't feel like conflict so much as an awkward fit: the two energies keep needing small adjustments to work together.",
+      "constructive": "{a} and {b} teach each other flexibility. Over time you can learn a way of working together that neither would have found alone.",
+      "challenges": "{a} and {b} can misread each other in small, puzzling ways, which builds up irritation if it's never talked about."
+    },
+    "Semisextile": {
+      "meaning": "A semisextile (30°) links points in neighbouring signs. It's a mild contact: two different styles side by side, slightly unfamiliar to each other.",
+      "constructive": "{a} and {b} can gently broaden each other.",
+      "challenges": "{a} and {b} may simply not notice each other much here."
+    },
+    "Semisquare": {
+      "meaning": "A semisquare (45°) is a minor friction contact, like a small square: mild irritation that pushes for action.",
+      "constructive": "{a} and {b} nudge each other into motion.",
+      "challenges": "{a} and {b} can get on each other's nerves in small ways."
+    },
+    "Sesquiquadrate": {
+      "meaning": "A sesquiquadrate (135°) is a minor friction contact: restless pressure between two different styles.",
+      "constructive": "{a} and {b} keep each other from getting stuck.",
+      "challenges": "{a} and {b} can provoke each other without quite knowing why."
+    }
+  },
+  "pairs": {
+    "moon__sun": "Sun–Moon contacts are among the most traditional signs of a bond in synastry: one person's core identity meets the other's emotional needs. The Sun person often feels accepted for who they are; the Moon person feels seen and warmed, or, under strain, overshadowed.",
+    "sun__sun": "When two Suns meet, two identities and life-purposes interact. With easy aspects you respect each other's way of being; with hard ones you may compete for the same space or feel that the other doesn't understand what drives you.",
+    "moon__moon": "Moon–Moon contacts describe how your emotional rhythms fit together. Easy contacts mean you tend to feel comfortable at the same times and in the same ways; hard ones mean your needs for comfort differ and need translating.",
+    "sun__venus": "Sun–Venus contacts bring warmth and appreciation: the Venus person tends to like, admire or enjoy the Sun person, and the Sun person feels valued.",
+    "mars__sun": "Sun–Mars contacts add energy and initiative. The Mars person energises the Sun person, sometimes by pushing them; this can motivate, compete or clash depending on the aspect.",
+    "moon__venus": "Moon–Venus contacts are among the gentlest in synastry: affection, comfort and care. Both people tend to feel soothed and appreciated.",
+    "mars__moon": "Moon–Mars contacts bring emotional energy: the Mars person stirs the Moon person's feelings. This can be exciting and protective, or touchy and reactive when the aspect is hard.",
+    "mars__venus": "Venus–Mars contacts are the classic sign of attraction and chemistry, the meeting of receptive and active desire. Outside romance they show up as lively, energetic rapport.",
+    "venus__venus": "Venus–Venus contacts show whether you enjoy the same things and value the same qualities. Easy aspects mean shared tastes; hard ones mean different ideas of what's pleasant or fair.",
+    "mars__mars": "Mars–Mars contacts show how your drives and tempers fit. Easy aspects mean you can act as a team; hard ones mean you assert yourselves in ways that collide.",
+    "mercury__mercury": "Mercury–Mercury contacts describe how your minds work together. Easy aspects make conversation flow; hard ones mean you think and talk differently, which can be stimulating or frustrating.",
+    "mercury__moon": "Mercury–Moon contacts link one person's words with the other's feelings. The Mercury person can put the Moon person's feelings into words, or say things that land too close to home.",
+    "mercury__sun": "Sun–Mercury contacts help understanding: the Mercury person 'gets' the Sun person and can talk with them about what matters to them.",
+    "mercury__venus": "Mercury–Venus contacts bring pleasant, affectionate conversation and shared tastes in ideas, art or humour.",
+    "mars__mercury": "Mercury–Mars contacts make conversation lively and direct: quick debate, banter, or, when strained, sharp words.",
+    "saturn__sun": "Sun–Saturn contacts are a traditional sign of commitment and durability. Saturn gives structure and seriousness to the Sun person's goals, which can feel supportive and stabilising or, when hard, restrictive and critical.",
+    "moon__saturn": "Moon–Saturn contacts bring reliability and emotional responsibility. They can make a bond feel steady and lasting, or, under strain, make the Moon person feel judged or emotionally held back.",
+    "saturn__venus": "Venus–Saturn contacts are often linked with loyalty and long-term commitment. They add seriousness to affection: dependable, sometimes cool or cautious.",
+    "mars__saturn": "Mars–Saturn contacts set drive against discipline. Saturn can channel Mars into sustained effort, or frustrate it with caution and rules.",
+    "mercury__saturn": "Mercury–Saturn contacts bring careful, serious communication. They help with planning and practical decisions, but can feel critical or heavy when the aspect is hard.",
+    "jupiter__sun": "Sun–Jupiter contacts are generous and encouraging: the Jupiter person believes in the Sun person and helps them grow.",
+    "jupiter__moon": "Moon–Jupiter contacts bring emotional generosity and good humour: the Jupiter person makes the Moon person feel supported and optimistic.",
+    "jupiter__venus": "Venus–Jupiter contacts bring enjoyment, generosity and a sense of abundance: you tend to have a good time together.",
+    "jupiter__mercury": "Mercury–Jupiter contacts make for expansive, inspiring conversations and shared ideas, though details can get lost.",
+    "jupiter__mars": "Mars–Jupiter contacts bring enthusiasm and shared adventure: you encourage each other to act boldly.",
+    "sun__uranus": "Sun–Uranus contacts bring excitement and unpredictability: the Uranus person wakes the Sun person up, inspires independence, and can be hard to pin down.",
+    "moon__uranus": "Moon–Uranus contacts are stimulating but emotionally unsettled: exciting, but not always comforting for the Moon person.",
+    "uranus__venus": "Venus–Uranus contacts bring sudden attraction, novelty and a need for space within closeness.",
+    "neptune__sun": "Sun–Neptune contacts bring inspiration and idealisation: the Neptune person may see the Sun person through a soft, flattering haze. Beautiful, but worth checking against reality.",
+    "moon__neptune": "Moon–Neptune contacts bring deep empathy and intuitive understanding, and with it the risk of confusion about who feels what.",
+    "neptune__venus": "Venus–Neptune contacts are dreamy and romantic, with a strong pull to idealise. Lovely for shared imagination and art; clarity takes effort.",
+    "pluto__sun": "Sun–Pluto contacts are intense: the Pluto person has a strong, transforming effect on the Sun person. Power balance is a theme worth watching.",
+    "moon__pluto": "Moon–Pluto contacts bring emotional intensity and depth, and with it the possibility of possessiveness or of deep healing.",
+    "pluto__venus": "Venus–Pluto contacts bring magnetic, all-or-nothing attraction or loyalty, which can turn into jealousy or control if not handled consciously.",
+    "mars__pluto": "Mars–Pluto contacts bring powerful drive and intensity: a strong combined force, or a battle of wills.",
+    "north_node__sun": "Sun–North Node contacts are often read as a sense of shared direction: the Sun person seems to embody where the Node person is growing.",
+    "moon__north_node": "Moon–North Node contacts can feel emotionally significant, as if the Moon person supports the Node person's path.",
+    "north_node__venus": "Venus–North Node contacts suggest the relationship supports growth through affection and shared values.",
+    "moon__south_node": "Moon–South Node contacts can feel deeply familiar, as if you already know each other's emotional habits. Comfortable, sometimes too comfortable.",
+    "ascendant__sun": "Sun–Ascendant contacts make the Sun person very visible to the Ascendant person: there is often instant recognition or a strong first impression.",
+    "ascendant__moon": "Moon–Ascendant contacts bring easy emotional comfort in each other's presence.",
+    "ascendant__venus": "Venus–Ascendant contacts bring liking and attraction: the Venus person finds the Ascendant person's manner appealing.",
+    "ascendant__mars": "Mars–Ascendant contacts bring energy and physical presence, and sometimes friction in style.",
+    "descendant__venus": "Venus on the Descendant is a classic partnership contact: the Venus person fits the kind of partner or companion the other person looks for.",
+    "descendant__sun": "Sun on the Descendant suggests the Sun person reflects what the other looks for in a partner or close companion.",
+    "descendant__moon": "Moon on the Descendant suggests emotional partnership: the Moon person feels like a natural companion to the other.",
+    "midheaven__sun": "Sun–Midheaven contacts link one person's identity with the other's ambitions and public life: support for each other's goals, or competition over direction.",
+    "jupiter__midheaven": "Jupiter–Midheaven contacts suggest the Jupiter person encourages and expands the other's career or public goals.",
+    "saturn__midheaven": "Saturn–Midheaven contacts bring structure to the other's ambitions: mentoring and support, or pressure.",
+    "chiron__sun": "Sun–Chiron contacts touch an old sensitivity: the relationship can bring up hurts, and also help heal them.",
+    "chiron__moon": "Moon–Chiron contacts bring emotional sensitivity: care is needed, and so is the chance for real comfort.",
+    "chiron__venus": "Venus–Chiron contacts touch on old hurts around love, worth or acceptance, and can be quietly healing."
+  },
+  "categories": {
+    "overall": {"label": "Overall dynamic", "points": ["sun", "moon", "ascendant"], "explain": "The broad feel of the connection: how your core selves, emotional natures and first impressions meet."},
+    "emotional": {"label": "Emotional compatibility", "points": ["moon"], "explain": "How your emotional needs and rhythms fit together."},
+    "communication": {"label": "Communication", "points": ["mercury"], "explain": "How you talk, listen and understand each other."},
+    "attraction": {"label": "Romantic and physical attraction", "pairs": ["mars__venus", "mars__mars", "pluto__venus", "mars__pluto", "sun__venus", "mars__sun", "mars__moon", "ascendant__venus", "ascendant__mars", "descendant__venus", "descendant__mars", "uranus__venus"], "explain": "Chemistry and desire, traditionally read from Venus, Mars and related contacts."},
+    "intellectual": {"label": "Intellectual connection", "points": ["mercury", "jupiter", "uranus"], "explain": "Shared ideas, curiosity and mental stimulation."},
+    "affection": {"label": "Affection and emotional expression", "points": ["venus"], "explain": "How warmth, care and appreciation flow between you."},
+    "collaboration": {"label": "Collaboration and working styles", "points": ["mars", "saturn", "midheaven", "sun"], "explain": "How your drives, standards and goals fit when you work on something together."},
+    "stability": {"label": "Stability and commitment", "points": ["saturn"], "explain": "Reliability, responsibility and what helps the connection last."},
+    "growth": {"label": "Growth and personal development", "points": ["jupiter", "north_node", "pluto", "chiron"], "explain": "Where you encourage, change or heal each other."},
+    "challenges": {"label": "Potential challenges", "tones": ["tension", "polarity"], "points": ["sun", "moon", "mercury", "venus", "mars", "saturn", "pluto", "ascendant"], "explain": "Where the connection asks for the most awareness and adjustment."},
+    "understanding": {"label": "Areas of mutual understanding", "tones": ["harmony", "blend"], "points": ["sun", "moon", "mercury", "venus", "mars", "jupiter", "ascendant"], "explain": "Where things tend to flow naturally between you."}
+  },
+  "category_labels_by_type": {
+    "professional": {"affection": "Rapport and appreciation", "emotional": "Comfort and trust at work"},
+    "family": {"affection": "Care and affection"},
+    "friendship": {"affection": "Warmth and shared enjoyment"}
+  },
+  "overview": {
+    "none": "No contacts within the synastry orbs fall in this area. That doesn't mean it's missing between you: it means it isn't strongly marked, and it will be shaped by other things.",
+    "count": "{count} contact{plural} in this area: {harmony} flowing, {tension} with friction, {blend} merging or mirroring.",
+    "mostly_harmony": "Overall, this area leans towards ease.",
+    "mostly_tension": "Overall, this area leans towards friction, which tends to ask for patience and conscious effort, and often brings growth.",
+    "mixed": "This area mixes ease and friction, so it may feel different depending on the moment.",
+    "emphasis": "For a {type}, this area carries extra weight."
+  },
+  "overlays": {
+    "explain": "A [[house overlay]] shows where one person's planet falls among the other person's houses. The planet belongs to one person; the area of life belongs to the other. So '{giver}'s Venus in {receiver}'s 7th house' means {giver}'s way of loving is felt most in {receiver}'s area of partnerships.",
+    "unavailable": "{receiver}'s birth time is unknown, so {receiver}'s houses can't be calculated. Without them there's no reliable way to say which area of {receiver}'s life {giver}'s planets fall in, so these overlays are left out rather than guessed.",
+    "houses": {
+      "1": "{receiver}'s 1st house is about self-image and presence. {giver}'s {point} here tends to be felt very personally: {giver} affects how {receiver} sees and presents themselves.",
+      "2": "{receiver}'s 2nd house is about resources, values and self-worth. {giver}'s {point} here touches what {receiver} values and how secure they feel.",
+      "3": "{receiver}'s 3rd house is about communication, learning and daily contact. {giver}'s {point} here shows up in conversations, ideas and everyday exchanges.",
+      "4": "{receiver}'s 4th house is about home, family and inner security. {giver}'s {point} here can make {giver} feel like family, or stir {receiver}'s deepest sense of home.",
+      "5": "{receiver}'s 5th house is about play, creativity, romance and joy. {giver}'s {point} here tends to bring fun, creativity or romance into {receiver}'s life.",
+      "6": "{receiver}'s 6th house is about routines, work and wellbeing. {giver}'s {point} here shows up in daily habits, practical help and shared tasks.",
+      "7": "{receiver}'s 7th house is about partnership and one-to-one relationships. {giver}'s {point} here is a classic partnership contact: {receiver} tends to experience {giver} as a significant other, a partner or close counterpart.",
+      "8": "{receiver}'s 8th house is about intimacy, trust, shared resources and transformation. {giver}'s {point} here tends to bring depth and intensity, and touches on trust and vulnerability.",
+      "9": "{receiver}'s 9th house is about beliefs, learning, travel and meaning. {giver}'s {point} here tends to broaden {receiver}'s horizons.",
+      "10": "{receiver}'s 10th house is about career, reputation and direction. {giver}'s {point} here tends to influence {receiver}'s ambitions or public life.",
+      "11": "{receiver}'s 11th house is about friends, groups and hopes for the future. {giver}'s {point} here tends to feel friendly and supportive of {receiver}'s goals.",
+      "12": "{receiver}'s 12th house is about the private, hidden and spiritual side of life. {giver}'s {point} here tends to work quietly, touching something {receiver} doesn't show easily."
+    }
+  },
+  "degree": {
+    "exact": "This contact is exact to within 10 arcminutes (orb {orb}), as close as synastry contacts get. Astrologers give such tight contacts the most weight.",
+    "near_exact": "This contact is within 1° (orb {orb}), which makes it one of the strongest between your charts.",
+    "normal": "The orb is {orb} (up to {allowed}° is allowed for this pair), so this is {strength}.",
+    "strong": "a clear, noticeable contact",
+    "moderate": "a moderate contact",
+    "wide": "a wider, more background contact",
+    "shared_with_aspect": "Both points are at {degree}° of their signs ({a_position} and {b_position}). Because they also form a real {aspect}, the matching degree simply reflects how exact that aspect is.",
+    "shared_without_aspect": "Both points are at {degree}° ({a_position} and {b_position}), but at {distance} sign{plural} apart they don't form an aspect within the orbs used here. The shared degree is only meaningful under [[Degree theory]], where both carry a {theory_sign} undertone. It's a coincidence of numbers, not a geometric connection.",
+    "emphasised": "{owner}'s {point} sits on {kinds} ({position}), so in traditional degree astrology this contact is given extra emphasis.",
+    "kinds": {"critical": "a critical degree", "anaretic": "the anaretic 29th degree", "initial": "the initial 0° degree"}
+  },
+  "generational": "Both planets here are slow outer planets. People born within a few years of each other share these positions, so this contact describes your generations more than your relationship.",
+  "uncertain": "Because a birth time is unknown, this contact may not apply: it holds at noon but not across the whole day.",
+  "limitations": {
+    "time_unknown": "{name}'s birth time is unknown. Their Ascendant, Midheaven and houses can't be calculated, so contacts to those points and house overlays in their chart are left out. Their Moon may also have moved up to about 7° on either side of the noon position, so contacts involving it are marked when they're uncertain."
+  },
+  "framing": "Synastry describes tendencies and themes between two people, not outcomes. It can't say whether a relationship will last, fail or 'was meant to be'. Easy contacts don't guarantee harmony, and difficult ones are often where people grow the most."
+}

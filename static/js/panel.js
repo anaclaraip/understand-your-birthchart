@@ -14,14 +14,14 @@ const KIND_LABEL = { sign: "Zodiac sign", house: "House", aspect: "Aspect", pair
 const TONE = { Conjunction: "blend", Trine: "harmony", Sextile: "harmony", Square: "tension", Opposition: "tension" };
 const MIRRORS = new Set(["south_node", "descendant", "imum_coeli"]);
 
-function node(tag, className, text) {
+export function node(tag, className, text) {
   const element = document.createElement(tag);
   if (className) element.className = className;
   if (text !== undefined && text !== null) element.textContent = text;
   return element;
 }
 
-function chip({ glyph, label, extra, onClick, pressed, tone, aspected }) {
+export function chip({ glyph, label, extra, onClick, pressed, tone, aspected }) {
   const button = node("button", "chip");
   button.type = "button";
   if (aspected) button.classList.add("chip--aspected");
@@ -33,6 +33,53 @@ function chip({ glyph, label, extra, onClick, pressed, tone, aspected }) {
   button.addEventListener("click", onClick);
   return button;
 }
+
+/* The sections, as steps A, B, C... Only the first is open to begin with. */
+export function steps(sections, { openFirst = true, openKey = null } = {}) {
+  const wrapper = node("div", "steps");
+  const items = sections.map((section, index) => {
+    const details = node("details", "step");
+    if (openKey ? section.key === openKey : (openFirst && index === 0)) details.open = true;
+    const summary = node("summary");
+    summary.append(node("span", "step-letter", LETTERS[index]), plain(section.label));
+    const body = node("div", "step-body");
+    for (const paragraph of section.paragraphs) body.append(richText(paragraph));
+    details.append(summary, body);
+    return details;
+  });
+  items.forEach((details, index) => {
+    const next = items[index + 1];
+    if (!next) return;
+    const button = node("button", "link-button step-next", `Next: ${plain(sections[index + 1].label)} →`);
+    button.type = "button";
+    button.addEventListener("click", () => {
+      details.open = false;
+      next.open = true;
+      next.querySelector("summary").focus();
+      next.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    });
+    details.querySelector(".step-body").append(button);
+  });
+  wrapper.append(...items);
+  return wrapper;
+}
+
+export function header(reading, kicker, glyph) {
+  const fragment = document.createDocumentFragment();
+  fragment.append(node("p", "reading-kicker", kicker));
+  const title = node("h2", "reading-title");
+  if (glyph) title.append(node("span", "glyph", glyph + "\uFE0E"));
+  title.append(reading.title);
+  fragment.append(title);
+  if (reading.subtitle) fragment.append(node("p", "reading-subtitle", reading.subtitle));
+  if (reading.summary) {
+    const summary = richText(reading.summary, "p");
+    summary.className = "reading-summary";
+    fragment.append(summary);
+  }
+  return fragment;
+}
+
 
 export function createPanel(container, { onSelect, onBack, onOverview }) {
   let chart = null;
@@ -51,52 +98,6 @@ export function createPanel(container, { onSelect, onBack, onOverview }) {
     overview.addEventListener("click", onOverview);
     nav.append(back, overview);
     return nav;
-  }
-
-  /* The sections, as steps A, B, C... Only the first is open to begin with. */
-  function steps(sections) {
-    const wrapper = node("div", "steps");
-    const items = sections.map((section, index) => {
-      const details = node("details", "step");
-      if (index === 0) details.open = true;
-      const summary = node("summary");
-      summary.append(node("span", "step-letter", LETTERS[index]), plain(section.label));
-      const body = node("div", "step-body");
-      for (const paragraph of section.paragraphs) body.append(richText(paragraph));
-      details.append(summary, body);
-      return details;
-    });
-    items.forEach((details, index) => {
-      const next = items[index + 1];
-      if (!next) return;
-      const button = node("button", "link-button step-next", `Next: ${plain(sections[index + 1].label)} →`);
-      button.type = "button";
-      button.addEventListener("click", () => {
-        details.open = false;
-        next.open = true;
-        next.querySelector("summary").focus();
-        next.scrollIntoView({ block: "nearest", behavior: "smooth" });
-      });
-      details.querySelector(".step-body").append(button);
-    });
-    wrapper.append(...items);
-    return wrapper;
-  }
-
-  function header(reading, kicker, glyph) {
-    const fragment = document.createDocumentFragment();
-    fragment.append(node("p", "reading-kicker", kicker));
-    const title = node("h2", "reading-title");
-    if (glyph) title.append(node("span", "glyph", glyph + "\uFE0E"));
-    title.append(reading.title);
-    fragment.append(title);
-    if (reading.subtitle) fragment.append(node("p", "reading-subtitle", reading.subtitle));
-    if (reading.summary) {
-      const summary = richText(reading.summary, "p");
-      summary.className = "reading-summary";
-      fragment.append(summary);
-    }
-    return fragment;
   }
 
   /* "How does this planet relate to…": one chip per other point. */
@@ -146,13 +147,13 @@ export function createPanel(container, { onSelect, onBack, onOverview }) {
     return block;
   }
 
-  function showReading(reading, { canGoBack }) {
+  function showReading(reading, { canGoBack, openKey = null }) {
     const points = pointsById();
     const point = points[reading.id];
     const kicker = reading.kind === "point" ? reading.group : KIND_LABEL[reading.kind];
     container.replaceChildren(navigation(canGoBack));
     container.append(header(reading, kicker, point ? point.glyph : null));
-    container.append(steps(reading.sections));
+    container.append(steps(reading.sections, { openKey }));
 
     if (reading.kind === "point") {
       const placement = reading.links.filter(id => id.startsWith("sign_") || id.startsWith("house_"));

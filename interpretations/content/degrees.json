@@ -1,0 +1,58 @@
+{
+  "intro": "Signs and houses describe a placement in broad strokes. Some astrologers read further, down to the single degree. Several unrelated traditions do this, they count degrees differently, and none of them is universally accepted. Each layer below says which tradition it comes from. None of them changes the planet's sign or house: they add detail on top.",
+  "techniques": {
+    "degree_theory": {
+      "name": "Degree theory",
+      "tradition": "Modern method, spread mainly through online astrology communities in the 2020s. Not part of traditional or classical astrology.",
+      "explain": "[[Degree theory]] links each whole degree to one of the twelve signs, counting from Aries and repeating every twelve degrees: 1°, 13° and 25° are linked with Aries, 2°, 14° and 26° with Taurus, and so on, until 0°, 12° and 24° with Pisces. A planet at 17° Leo and one at 17° Aquarius share the 17° link to Leo. The idea is that the degree adds a hint of that sign's flavour to the placement, whatever sign the planet is actually in.",
+      "same_sign": "Here the degree's sign is the same as the planet's own sign, so degree theory reads this as a doubled emphasis: {sign} themes are underlined twice.",
+      "same_element": "The degree's sign, {theory_sign}, shares the [[{element}]] element with {sign}, so the two tones sit comfortably together.",
+      "different": "So {name} in {sign} picks up an undertone of {theory_sign}: {theory_style}. Read it as a background accent on the {sign} placement, not a replacement for it."
+    },
+    "critical": {
+      "name": "Critical degrees",
+      "tradition": "Traditional technique. The degrees come from the boundaries of the 28 lunar mansions of medieval and earlier astrology, grouped by modality.",
+      "explain": "Traditional astrology names certain degrees as [[critical degree]]s: 0°, 13° and 26° of cardinal signs, 8°, 9°, 21° and 22° of fixed signs, and 4° and 17° of mutable signs. A planet on one is said to be more prominent, as if it were underlined: its themes show up more noticeably or more urgently.",
+      "on": "{name} is at {degree}° of {sign}, a [[{modality}]] sign, which is one of the critical degrees for that modality ({list}). In this tradition, that makes {name} a more prominent, emphasised part of the chart.",
+      "off": "{name} is not on a critical degree (for [[{modality}]] signs those are {list})."
+    },
+    "anaretic": {
+      "name": "Anaretic degree (29°)",
+      "tradition": "Modern name for an old idea: the final degree of a sign. Widely used, interpreted in different ways.",
+      "explain": "The last whole degree of a sign, 29°, is called the [[anaretic degree]]. A planet here has gone through everything its sign has to teach and is about to move into the next one. Astrologers often read it as urgency, a sense of unfinished business, or a strong drive to master the sign's themes, sometimes with a restless, now-or-never quality.",
+      "on": "{name} is at 29° {sign}, the anaretic degree. It expresses {sign} in its most complete and pressing form, with an eye already on what comes next ({next_sign})."
+    },
+    "initial": {
+      "name": "Initial degree (0°)",
+      "tradition": "Widely used convention: the first degree of a sign.",
+      "explain": "A planet at 0° has only just entered its sign. Astrologers often read it as raw, fresh and pure: the sign's qualities in a new, undiluted form, still learning how to use them.",
+      "on": "{name} is at 0° {sign}, the very first degree. It expresses {sign} in a fresh, raw and direct way, still close to the threshold it has just crossed from {previous_sign}."
+    },
+    "phase": {
+      "name": "Early, middle or late in the sign",
+      "tradition": "General interpretive convention, used by many modern astrologers. Not a fixed rule.",
+      "early": "{name} is early in {sign} ({degree}°). Early degrees are often read as the sign in its most direct, instinctive form: enthusiastic and still discovering itself.",
+      "middle": "{name} is in the middle of {sign} ({degree}°). Middle degrees are often read as the sign at its most settled and characteristic.",
+      "late": "{name} is late in {sign} ({degree}°). Late degrees are often read as the sign at its most experienced and refined, sometimes with a sense of completion or of preparing for the next stage."
+    },
+    "decan": {
+      "name": "Decans",
+      "tradition": "Ancient technique (Egyptian and Hellenistic origins). Two rulership systems are shown: triplicity decans, common in modern astrology, and Chaldean faces, used in traditional astrology.",
+      "explain": "Each sign is split into three [[decan]]s of ten degrees. Each decan gets a sub-flavour from another planet, so a sign is not uniform from start to end.",
+      "line": "{name} is in the {ordinal} decan of {sign} ({range}). In the modern triplicity system this decan has a {triplicity_sign} sub-tone ({triplicity_style}), and in the traditional Chaldean system its face is ruled by {face_ruler}."
+    },
+    "sabian": {
+      "name": "Sabian symbol",
+      "tradition": "Twentieth-century system: 360 symbolic images, one per degree, received in 1925 by the astrologer Marc Edmund Jones and the medium Elsie Wheeler, and later interpreted by Dane Rudhyar and others.",
+      "explain": "In the Sabian system each degree has its own symbolic image. Sabian degrees are numbered 1 to 30 and any position past a whole degree belongs to the next one, so 17°32' Leo is read as 'Leo 18'.",
+      "missing": "{name}'s Sabian degree is {label}. The symbol texts are not included in this app yet: the published wordings belong to their authors, and they will be added only from a licensed, checked source rather than written from memory. You can look up '{label}' in any Sabian symbol reference."
+    }
+  },
+  "together": {
+    "intro": "Putting the degree layers together: ",
+    "emphasis": "{name}'s degree adds emphasis ({reasons}), so this placement is worth reading closely.",
+    "quiet": "{name}'s degree doesn't add special emphasis in the traditional systems, so the sign, house and aspects remain the heart of the reading.",
+    "theory_tail": "Degree theory adds a {theory_sign} accent on top."
+  },
+  "phase_short": {"early": "early in the sign", "middle": "mid-sign", "late": "late in the sign"}
+}

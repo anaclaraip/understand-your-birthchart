@@ -8,53 +8,53 @@
  * This file knows geometry and nothing about astrology's meanings.
  */
 
-const SVG_NS = "http://www.w3.org/2000/svg";
-const C = 500;   // centre of the 1000×1000 viewBox
+export const SVG_NS = "http://www.w3.org/2000/svg";
+export const C = 500;   // centre of the 1000×1000 viewBox
 const R = {
   outer: 490, signIn: 420, signGlyph: 455, tick: 412, tickLong: 403,
   houseOut: 400, houseNumber: 382, houseIn: 364,
   planet: 322, planetDegree: 284, aspect: 262,
 };
-const SIGNS = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra",
+export const SIGNS = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra",
                "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"];
-const SIGN_GLYPHS = ["♈", "♉", "♊", "♋", "♌", "♍", "♎", "♏", "♐", "♑", "♒", "♓"];
-const ELEMENTS = ["fire", "earth", "air", "water"];
+export const SIGN_GLYPHS = ["♈", "♉", "♊", "♋", "♌", "♍", "♎", "♏", "♐", "♑", "♒", "♓"];
+export const ELEMENTS = ["fire", "earth", "air", "water"];
 
 // Each body gets its own colour so it's recognisable at a glance.
-const BODY_COLOURS = {
+export const BODY_COLOURS = {
   sun: ["#ffe08a", "#e9a93a"], moon: ["#f4f6fa", "#aeb6c6"], mercury: ["#d6deea", "#8f9db4"],
   venus: ["#ffd3dc", "#d98aa0"], mars: ["#ff9a7f", "#c9452f"], jupiter: ["#ffcf98", "#cf8a3f"],
   saturn: ["#eadbb0", "#a99258"], uranus: ["#b4f1f5", "#4fb2c0"], neptune: ["#a9bcff", "#4d68d8"],
   pluto: ["#d2bcf5", "#7c5bb4"], chiron: ["#b5ead2", "#4f9e7f"],
   north_node: ["#e6e9f1", "#9aa3b8"], south_node: ["#b9bfcd", "#6d7487"],
 };
-const ASPECT_TONE = {
+export const ASPECT_TONE = {
   Conjunction: "blend", Trine: "harmony", Sextile: "harmony", Square: "tension", Opposition: "tension",
   Quincunx: "tension", Semisextile: "harmony", Semisquare: "tension", Sesquiquadrate: "tension",
 };
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-function el(tag, attributes = {}, text = null) {
+export function el(tag, attributes = {}, text = null) {
   const node = document.createElementNS(SVG_NS, tag);
   for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
   if (text !== null) node.textContent = text;
   return node;
 }
 
-const norm = degrees => ((degrees % 360) + 360) % 360;
+export const norm = degrees => ((degrees % 360) + 360) % 360;
 
 /*
  * Chart wheels put the Ascendant at 9 o'clock with the zodiac running
  * anticlockwise, which places the houses in their traditional order.
  */
-function pointAt(longitude, radius, ascendant) {
+export function pointAt(longitude, radius, ascendant) {
   const radians = ((180 + norm(longitude - ascendant)) * Math.PI) / 180;
   return { x: C + radius * Math.cos(radians), y: C - radius * Math.sin(radians) };
 }
 
 /* A ring segment between two longitudes and two radii. */
-function arcPath(start, end, inner, outer, ascendant) {
+export function arcPath(start, end, inner, outer, ascendant) {
   const span = norm(end - start) || 360;
   const large = span > 180 ? 1 : 0;
   const a = pointAt(start, outer, ascendant), b = pointAt(start + span, outer, ascendant);
@@ -64,11 +64,11 @@ function arcPath(start, end, inner, outer, ascendant) {
     + ` L${c.x} ${c.y} A${inner} ${inner} 0 ${large} 1 ${d.x} ${d.y} Z`;
 }
 
-function line(from, to, className) {
+export function line(from, to, className) {
   return el("line", { x1: from.x, y1: from.y, x2: to.x, y2: to.y, class: className });
 }
 
-function makeInteractive(node, id, label) {
+export function makeInteractive(node, id, label) {
   node.dataset.id = id;
   node.setAttribute("tabindex", "0");
   node.setAttribute("role", "button");
@@ -80,7 +80,7 @@ function makeInteractive(node, id, label) {
  * and push each glyph forward until it has breathing room; nothing moves
  * more than it has to.
  */
-function displayPositions(points, ascendant, minimumGap = 8.5) {
+export function displayPositions(points, ascendant, minimumGap = 8.5) {
   const ordered = [...points].sort((a, b) => norm(a.longitude - ascendant) - norm(b.longitude - ascendant));
   const display = new Map();
   let previous = null;

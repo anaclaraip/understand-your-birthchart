@@ -31,14 +31,23 @@
 - Steps open one at a time; Back history; "relates to…" pair explorer.
 - "The numbers" dialog keeps the original data tables.
 
+**Phase 5: Expansion (December 2026)**: see `docs/EXPANSION_PLAN.md`
+- Exact positions to the arcsecond everywhere; degree analysis section.
+- Synastry with double wheel, relationship types, overlays, degree connections.
+- Transits, timeline, stations and ingresses; relationship transits.
+- Session / on-device / account chart library with encrypted storage.
+
 ## Next, in suggested order
 
 1. **Content review.** Have someone who knows astrology read the texts,
    especially the planet-in-house combinations, which are assembled rather than
    individually written.
-2. **Shareable links.** Put the birth data in the URL so a chart can be bookmarked.
-3. **Chart patterns.** T-squares, grand trines, stelliums: pure logic on aspects already calculated.
-4. **Transits.** Today's sky against the natal chart, using the same engine.
+2. **Sabian symbol texts.** The degree mapping is done; the 360 symbol texts
+   need a licensed or public-domain source before they can be shipped.
+3. **Password reset.** Needs an email service; until then users are told to keep their password safe.
+4. **Chart patterns.** T-squares, grand trines, stelliums: pure logic on aspects already calculated.
 5. **A real-sky view.** Altitude/azimuth, to show what was actually above the horizon.
-6. **Deployment.** A production server (waitress/gunicorn), rate limiting on
-   `/api/places`, and a licence decision for the Swiss Ephemeris (AGPL or commercial).
+6. **Deployment.** A production server (waitress/gunicorn), HTTPS (the session cookie then
+   becomes Secure automatically), rate limiting on `/api/places`, a backup plan for
+   `instance/` and its key, and a licence decision for the Swiss Ephemeris (AGPL or commercial).
+   Shareable chart links were dropped: birth data must not go in URLs.

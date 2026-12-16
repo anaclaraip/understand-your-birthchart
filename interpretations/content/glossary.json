@@ -32,5 +32,17 @@
   "detriment": "A planet in the sign opposite one it rules is in detriment: it works, but in an unfamiliar way that takes more effort.",
   "fall": "A planet opposite its exaltation is in fall: it can feel less confident and needs conscious development.",
   "Big Three": "Your Sun, Moon and Ascendant signs: the three most commonly used summary of a chart.",
-  "out-of-sign": "An aspect that is within orb by degree, but whose planets sit in signs that wouldn't normally form that aspect. It tends to work more subtly."
+  "out-of-sign": "An aspect that is within orb by degree, but whose planets sit in signs that wouldn't normally form that aspect. It tends to work more subtly.",
+  "Degree theory": "A modern method that links each whole degree to a sign, counting from Aries = 1 and repeating every twelve degrees (5°, 17° and 29° are linked with Leo). Popular online; not part of traditional astrology.",
+  "critical degree": "A degree that traditional astrology treats as especially prominent: 0°, 13°, 26° of cardinal signs; 8°, 9°, 21°, 22° of fixed signs; 4°, 17° of mutable signs.",
+  "anaretic degree": "29° of any sign, the last whole degree before the sign changes. Often read as urgency or mastery of that sign's themes.",
+  "decan": "One third of a sign, ten degrees wide. Each decan gives the sign a slightly different sub-flavour.",
+  "Sabian symbol": "One of 360 symbolic images, one per degree of the zodiac, written down in 1925 by Marc Edmund Jones and Elsie Wheeler.",
+  "synastry": "Comparing two people's birth charts: how one person's planets relate to the other's.",
+  "house overlay": "Where one person's planet falls among the other person's houses: which area of their life it touches.",
+  "inter-chart aspect": "An aspect between a planet in one person's chart and a planet in the other's.",
+  "transit": "Where a planet is in the sky now (or on another date), compared with the positions in a birth chart.",
+  "station": "The moment a planet appears to stand still before turning retrograde or direct again.",
+  "ingress": "The moment a planet enters a new sign.",
+  "exact hit": "The moment a transiting planet forms its aspect exactly, with an orb of 0°."
 }
